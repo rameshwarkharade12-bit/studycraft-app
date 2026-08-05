@@ -5,12 +5,15 @@ const app = express();
 const PORT = process.env.PORT || 10000;
 
 app.use(express.json());
+
+// Check current directory and public folder for static files
+app.use(express.static(path.join(__dirname)));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'), (err) => {
+    res.sendFile(path.join(__dirname, 'index.html'), (err) => {
         if (err) {
-            res.sendFile(path.join(__dirname, 'index.html'));
+            res.sendFile(path.join(__dirname, 'public', 'index.html'));
         }
     });
 });
