@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyCraft AI</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; display: flex; height: 100vh; }
+        .sidebar { width: 240px; background: #1e293b; padding: 1.5rem; border-right: 1px solid #334155; }
+        .sidebar h2 { color: #38bdf8; margin-bottom: 2rem; font-size: 1.3rem; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { padding: 0.8rem 1rem; color: #94a3b8; margin-bottom: 0.5rem; border-radius: 6px; cursor: pointer; }
+        .sidebar li.active, .sidebar li:hover { background: #334155; color: #f8fafc; }
+        .main-content { flex: 1; padding: 2rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .card { background: #1e293b; padding: 2.5rem; border-radius: 12px; border: 1px solid #334155; max-width: 450px; width: 100%; }
+        h1 { color: #38bdf8; margin-bottom: 1rem; font-size: 1.6rem; }
+        p { color: #94a3b8; margin-bottom: 1.5rem; }
+        .btn { background: #0284c7; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .btn:hover { background: #0369a1; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>StudyCraft AI</h2>
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>Study Assistant</li>
+            <li>Notes Generator</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <div class="card">
+            <h1>StudyCraft AI Dashboard</h1>
+            <p>Welcome to your personal AI study workspace!</p>
+            <button class="btn" onclick="alert('StudyCraft AI is Ready!')">Get Started</button>
+        </div>
+    </div>
+</body>
+</html>
