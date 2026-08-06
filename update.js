@@ -1,0 +1,1 @@
+const fs=require("fs"); const file = fs.readFileSync("public/index.html", "utf8"); console.log("OK");
