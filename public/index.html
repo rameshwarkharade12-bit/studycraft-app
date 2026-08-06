@@ -8,40 +8,27 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
         body { background: #080d1a; color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
-        
-        /* Modern Navbar */
         .navbar { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .logo { font-weight: 700; font-size: 1.3rem; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: flex; align-items: center; gap: 8px; }
+        .logo { font-weight: 700; font-size: 1.3rem; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .menu-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #f8fafc; font-size: 1.2rem; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-        
-        /* Sidebar Overlay & Drawer */
         .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 998; }
         .overlay.active { display: block; }
         .sidebar { position: fixed; top: 0; left: -280px; width: 270px; height: 100%; background: #0f172a; padding: 2rem 1.5rem; border-right: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 999; }
         .sidebar.active { left: 0; }
         .close-btn { background: none; border: none; color: #94a3b8; font-size: 1.4rem; float: right; cursor: pointer; }
         .sidebar ul { list-style: none; margin-top: 2.5rem; }
-        .sidebar li { padding: 0.9rem 1.2rem; color: #94a3b8; margin-bottom: 0.5rem; border-radius: 10px; cursor: pointer; font-weight: 500; transition: 0.2s; display: flex; align-items: center; gap: 10px; }
+        .sidebar li { padding: 0.9rem 1.2rem; color: #94a3b8; margin-bottom: 0.5rem; border-radius: 10px; cursor: pointer; font-weight: 500; transition: 0.2s; }
         .sidebar li.active, .sidebar li:hover { background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.15)); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); }
-
-        /* Hero Area */
         .main-content { flex: 1; max-width: 800px; width: 100%; margin: 0 auto; padding: 2rem 1.2rem; display: flex; flex-direction: column; gap: 1.5rem; }
         .hero-title { text-align: center; margin-top: 1rem; }
-        .hero-title h1 { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, #ffffff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
-        .hero-title p { color: #64748b; font-size: 0.95rem; }
-
-        /* Main AI Input Card */
+        .hero-title h1 { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #ffffff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .hero-title p { color: #64748b; font-size: 0.9rem; }
         .ai-card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 1.5rem; box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5); }
-        .input-group { position: relative; margin-bottom: 1.2rem; }
-        textarea { width: 100%; background: rgba(8, 13, 26, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); color: #f8fafc; padding: 1.2rem; border-radius: 14px; font-size: 0.95rem; line-height: 1.5; resize: none; outline: none; transition: 0.3s; }
+        textarea { width: 100%; background: rgba(8, 13, 26, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); color: #f8fafc; padding: 1.2rem; border-radius: 14px; font-size: 0.95rem; line-height: 1.5; resize: none; outline: none; transition: 0.3s; margin-bottom: 1.2rem; }
         textarea:focus { border-color: #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); }
-        
-        /* Glow Magic Button */
-        .btn-glow { width: 100%; background: linear-gradient(135deg, #0284c7, #6366f1); color: white; border: none; padding: 0.9rem; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 20px rgba(2, 132, 199, 0.4); display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-glow { width: 100%; background: linear-gradient(135deg, #0284c7, #6366f1); color: white; border: none; padding: 0.9rem; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 20px rgba(2, 132, 199, 0.4); }
         .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(2, 132, 199, 0.6); }
-
-        /* Output Response Box */
-        .response-container { background: rgba(8, 13, 26, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 1.2rem; min-height: 100px; font-size: 0.95rem; color: #cbd5e1; line-height: 1.6; position: relative; }
+        .response-container { background: rgba(8, 13, 26, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 1.2rem; min-height: 100px; font-size: 0.95rem; color: #cbd5e1; line-height: 1.6; }
         .badge { display: inline-block; padding: 4px 10px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; font-size: 0.75rem; border-radius: 20px; font-weight: 600; margin-bottom: 0.8rem; }
     </style>
 </head>
@@ -50,9 +37,7 @@
         <div class="logo">⚡ StudyCraft AI</div>
         <button class="menu-btn" onclick="toggleMenu()">☰</button>
     </div>
-    
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
-    
     <div class="sidebar" id="sidebar">
         <button class="close-btn" onclick="toggleMenu()">✕</button>
         <ul>
@@ -62,26 +47,20 @@
             <li>⚙️ Settings</li>
         </ul>
     </div>
-
     <div class="main-content">
         <div class="hero-title">
             <h1>What do you want to learn today?</h1>
-            <p>Smart AI study partner for instant explanations, notes & summaries.</p>
+            <p>Smart AI study partner for instant explanations & notes.</p>
         </div>
-
         <div class="ai-card">
-            <div class="input-group">
-                <textarea id="userInput" rows="4" placeholder="Ask any question, paste text, or request study notes..."></textarea>
-            </div>
+            <textarea id="userInput" rows="4" placeholder="Ask any question, paste text, or request study notes..."></textarea>
             <button class="btn-glow" onclick="generateAI()">✨ Generate AI Answer</button>
         </div>
-
-        <div class="response-container" id="outputBox">
+        <div class="response-container">
             <span class="badge">AI Output</span>
             <div id="outputText" style="color: #64748b;">Your generated answer will appear here...</div>
         </div>
     </div>
-
     <script>
         function toggleMenu() {
             document.getElementById('sidebar').classList.toggle('active');
@@ -95,7 +74,7 @@
                 return;
             }
             outputText.style.color = "#f8fafc";
-            outputText.innerHTML = '⚡ Processing <strong>"' + input + '"</strong>... <br><br><i>(Backend Gemini API connectivity coming next step)</i>';
+            outputText.innerHTML = '⚡ Processing <strong>"' + input + '"</strong>...';
         }
     </script>
 </body>
