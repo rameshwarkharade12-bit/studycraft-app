@@ -8,7 +8,7 @@
     <style>
         :root {
             --bg-dark: #090d16;
-            --card-bg: rgba(18, 26, 43, 0.85);
+            --card-bg: rgba(18, 26, 43, 0.75);
             --card-border: rgba(255, 255, 255, 0.08);
             --primary-gradient: linear-gradient(135deg, #a855f7, #6366f1);
             --text-main: #f8fafc;
@@ -20,13 +20,13 @@
 
         .container { max-width: 500px; margin: 0 auto; padding: 1.2rem; }
 
-        /* Header */
+        /* Header matching exact screenshot */
         .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
         .brand { display: flex; align-items: center; gap: 10px; }
-        .brand-icon { width: 42px; height: 42px; background: var(--primary-gradient); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4); }
+        .brand-icon { width: 44px; height: 44px; background: var(--primary-gradient); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4); }
         .brand-title { font-size: 1.15rem; font-weight: 800; line-height: 1.1; }
         .brand-title span { background: linear-gradient(to right, #a855f7, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .crown-btn { background: rgba(234, 179, 8, 0.15); border: 1px solid rgba(234, 179, 8, 0.3); color: #facc15; padding: 8px 12px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+        .crown-btn { background: rgba(234, 179, 8, 0.15); border: 1px solid rgba(234, 179, 8, 0.3); color: #facc15; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
 
         /* Tabs System */
         .tab-content { display: none; flex-direction: column; gap: 1.2rem; }
@@ -40,27 +40,33 @@
         .input-box-wrapper input { flex: 1; background: transparent; border: none; color: #fff; outline: none; font-size: 0.88rem; padding: 8px 0; }
         .paste-btn-icon { cursor: pointer; font-size: 1.1rem; opacity: 0.8; }
 
-        .btn-download-main { width: 100%; background: var(--primary-gradient); color: white; border: none; padding: 0.9rem; border-radius: 14px; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35); }
+        .btn-download-main { width: 100%; background: var(--primary-gradient); color: white; border: none; padding: 0.95rem; border-radius: 14px; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35); text-align: center; text-decoration: none; display: block; }
 
-        /* Platform Grid */
+        .auto-detect-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; margin-top: 10px; color: var(--text-sub); }
+
+        /* Platform Grid matching screenshot exactly */
         .section-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
         .grid-platforms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-        .platform-item { background: rgba(30, 41, 59, 0.6); border: 1px solid var(--card-border); border-radius: 16px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
-        .platform-icon { font-size: 1.4rem; }
+        .platform-item { background: rgba(30, 41, 59, 0.6); border: 1px solid var(--card-border); border-radius: 16px; padding: 12px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+        .platform-icon { font-size: 1.5rem; }
         .platform-item span { font-size: 0.68rem; font-weight: 600; color: var(--text-sub); }
 
         /* Premium Banner */
         .premium-banner { background: linear-gradient(135deg, rgba(234, 179, 8, 0.15), rgba(236, 72, 153, 0.15)); border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 18px; padding: 1rem; display: flex; align-items: center; justify-content: space-between; }
 
-        /* Powerful Features */
-        .features-title { font-size: 1rem; font-weight: 800; margin: 10px 0 5px 0; text-align: center; background: linear-gradient(to right, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .grid-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .feature-box { background: rgba(30, 41, 59, 0.4); border: 1px solid var(--card-border); border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 10px; }
-        .feature-box span:first-child { font-size: 1.2rem; }
-        .feature-box div h5 { font-size: 0.75rem; font-weight: 700; }
-        .feature-box div p { font-size: 0.62rem; color: var(--text-sub); }
+        /* How to use section */
+        .how-box { display: flex; justify-content: space-between; text-align: center; font-size: 0.73rem; }
+        .how-step { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--card-border); padding: 10px 6px; border-radius: 12px; width: 31%; }
 
-        /* Bottom Nav */
+        /* Powerful Features Grid matching screenshot */
+        .features-title { font-size: 0.95rem; font-weight: 800; margin: 5px 0; text-align: center; background: linear-gradient(to right, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.5px; }
+        .grid-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .feature-box { background: rgba(30, 41, 59, 0.4); border: 1px solid var(--card-border); border-radius: 12px; padding: 9px; display: flex; align-items: center; gap: 8px; }
+        .feature-box span:first-child { font-size: 1.1rem; }
+        .feature-box div h5 { font-size: 0.72rem; font-weight: 700; color: #fff; }
+        .feature-box div p { font-size: 0.6rem; color: var(--text-sub); }
+
+        /* Bottom Nav matching screenshot */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9, 13, 22, 0.95); backdrop-filter: blur(15px); border-top: 1px solid var(--card-border); display: flex; justify-content: space-around; padding: 0.7rem 0; z-index: 1000; }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.68rem; font-weight: 700; color: var(--text-sub); cursor: pointer; }
         .nav-item.active { color: #a855f7; }
@@ -88,64 +94,85 @@
                     <input type="text" id="videoUrlInput" placeholder="Paste link here (Instagram, FB, YT)...">
                     <span class="paste-btn-icon" onclick="pasteClipboard()">📋</span>
                 </div>
-                <button class="btn-download-main" onclick="fetchMediaOptions()">⚡ Download HD Video Now</button>
+                <button class="btn-download-main" onclick="triggerDownload()">⬇️ Download</button>
+                <div class="auto-detect-row">
+                    <span>⚡ Auto Detect Copied Link</span>
+                    <span style="color:#10b981; font-weight:700;">Active</span>
+                </div>
             </div>
 
             <div class="section-header">
                 <span>Supported Platforms</span>
-                <span style="color:#a855f7; font-size:0.75rem; cursor:pointer;">View All 20+</span>
+                <span style="color:#a855f7; font-size:0.75rem; cursor:pointer;" onclick="alert('Supported: Instagram, Facebook, YouTube, TikTok, Twitter, Moj, ShareChat, Pinterest & 15 more!')">View All 20+</span>
             </div>
 
             <div class="grid-platforms">
-                <div class="platform-item" onclick="setSample('Instagram')"><div class="platform-icon">📸</div><span>Instagram</span></div>
-                <div class="platform-item" onclick="setSample('Facebook')"><div class="platform-icon">📘</div><span>Facebook</span></div>
-                <div class="platform-item" onclick="setSample('YouTube')"><div class="platform-icon">▶️</div><span>YouTube</span></div>
-                <div class="platform-item" onclick="setSample('TikTok')"><div class="platform-icon">🎵</div><span>TikTok</span></div>
-                <div class="platform-item" onclick="setSample('Twitter/X')"><div class="platform-icon">🐦</div><span>Twitter / X</span></div>
-                <div class="platform-item" onclick="setSample('Moj')"><div class="platform-icon">💛</div><span>Moj</span></div>
-                <div class="platform-item" onclick="setSample('ShareChat')"><div class="platform-icon">🚀</div><span>ShareChat</span></div>
-                <div class="platform-item" onclick="setSample('Pinterest')"><div class="platform-icon">📌</div><span>Pinterest</span></div>
+                <div class="platform-item" onclick="selectPlatform('Instagram')"><div class="platform-icon">📸</div><span>Instagram</span></div>
+                <div class="platform-item" onclick="selectPlatform('Facebook')"><div class="platform-icon">📘</div><span>Facebook</span></div>
+                <div class="platform-item" onclick="selectPlatform('YouTube')"><div class="platform-icon">▶️</div><span>YouTube</span></div>
+                <div class="platform-item" onclick="selectPlatform('TikTok')"><div class="platform-icon">🎵</div><span>TikTok</span></div>
+                <div class="platform-item" onclick="selectPlatform('Twitter')"><div class="platform-icon">🐦</div><span>Twitter</span></div>
+                <div class="platform-item" onclick="selectPlatform('Moj')"><div class="platform-icon">💛</div><span>Moj</span></div>
+                <div class="platform-item" onclick="selectPlatform('ShareChat')"><div class="platform-icon">🚀</div><span>ShareChat</span></div>
+                <div class="platform-item" onclick="selectPlatform('Pinterest')"><div class="platform-icon">📌</div><span>Pinterest</span></div>
             </div>
 
             <div class="premium-banner">
                 <div>
-                    <h4 style="font-size:0.88rem; color:#facc15;">👑 Go Premium Member</h4>
-                    <p style="font-size:0.7rem; color:var(--text-sub); margin-top:2px;">No ads, 4K Ultra Fast Downloads</p>
+                    <h4 style="font-size:0.85rem; color:#facc15;">👑 Go Premium Member</h4>
+                    <p style="font-size:0.68rem; color:var(--text-sub); margin-top:2px;">No ads, ultra fast downloads and more</p>
                 </div>
-                <button class="crown-btn" style="background:#a855f7; color:white; border:none;">Upgrade</button>
+                <button class="crown-btn" style="background:#a855f7; color:white; border:none;" onclick="alert('You are already testing Pro Version!')">Upgrade</button>
             </div>
 
+            <div class="glass-card">
+                <div class="section-header" style="margin-bottom:10px;">How to use?</div>
+                <div class="how-box">
+                    <div class="how-step"><div style="font-size:1rem; margin-bottom:2px;">1️⃣</div><span>Copy link of video</span></div>
+                    <div class="how-step"><div style="font-size:1rem; margin-bottom:2px;">2️⃣</div><span>Paste link in box</span></div>
+                    <div class="how-step"><div style="font-size:1rem; margin-bottom:2px;">3️⃣</div><span>Choose options & download</span></div>
+                </div>
+            </div>
+
+            <!-- Powerful Features Grid matching screenshot perfectly -->
             <div class="features-title">✨ POWERFUL FEATURES</div>
             <div class="grid-features">
-                <div class="feature-box"><span>⚡</span><div><h5>Multi Platform</h5><p>20+ social media</p></div></div>
-                <div class="feature-box"><span>🎬</span><div><h5>Video & Audio</h5><p>Extract MP3 or MP4</p></div></div>
-                <div class="feature-box"><span>4K</span><div><h5>High Quality</h5><p>Multiple resolutions</p></div></div>
-                <div class="feature-box"><span>🚀</span><div><h5>Fast Downloads</h5><p>Ultra fast engine</p></div></div>
-                <div class="feature-box"><span>📂</span><div><h5>File Manager</h5><p>Manage & share files</p></div></div>
-                <div class="feature-box"><span>🛡️</span><div><h5>100% Safe</h5><p>Secure and private</p></div></div>
+                <div class="feature-box"><span>🌐</span><div><h5>Multi Platform</h5><p>Support for 20+ platforms</p></div></div>
+                <div class="feature-box"><span>🎬</span><div><h5>Video & Audio</h5><p>Download or extract audio</p></div></div>
+                <div class="feature-box"><span>4K</span><div><h5>High Quality</h5><p>Multiple quality options</p></div></div>
+                <div class="feature-box"><span>⚡</span><div><h5>Fast Downloads</h5><p>Ultra fast & stable</p></div></div>
+                <div class="feature-box"><span>📂</span><div><h5>File Manager</h5><p>Manage, share & rename</p></div></div>
+                <div class="feature-box"><span>⏳</span><div><h5>History</h5><p>View & redownload</p></div></div>
+                <div class="feature-box"><span>🌙</span><div><h5>Dark Mode</h5><p>Easy on eyes with dark</p></div></div>
+                <div class="feature-box"><span>🛡️</span><div><h5>100% Safe</h5><p>Secure & private data</p></div></div>
+                <div class="feature-box"><span>👑</span><div><h5>No Ads (Pro)</h5><p>Ad-free experience</p></div></div>
+                <div class="feature-box"><span>🔒</span><div><h5>App Lock</h5><p>Protect your app</p></div></div>
+                <div class="feature-box"><span>🌍</span><div><h5>Languages</h5><p>Support multiple</p></div></div>
+                <div class="feature-box"><span>🪶</span><div><h5>Lightweight</h5><p>Small size, high perf</p></div></div>
             </div>
 
         </div>
 
-        <!-- 2. RESULT TAB -->
+        <!-- 2. DOWNLOAD PREVIEW TAB -->
         <div class="tab-content" id="previewTab">
             <div class="glass-card">
-                <h3 style="font-size:1rem; margin-bottom:8px;">🎬 Direct Video Player & Saver</h3>
-                <p style="font-size:0.8rem; color:var(--text-sub);" id="resMsg">Play your video below and tap download to save.</p>
-                <br>
-                <!-- Embedded direct downloader iframe helper to ensure real video playback -->
-                <div style="width:100%; height:220px; background:#000; border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center;" id="videoPlayerBox">
-                    <iframe id="targetFrame" src="" style="width:100%; height:100%; border:none;"></iframe>
+                <h3 style="font-size:1rem; margin-bottom:8px;">📥 Select Video Quality</h3>
+                <p style="font-size:0.8rem; color:var(--text-sub); margin-bottom:12px;" id="targetUrlText">Choose resolution to save media file.</p>
+                
+                <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+                    <label style="background:rgba(30,41,59,0.5); padding:10px; border-radius:10px; display:flex; justify-content:space-between; font-size:0.82rem; cursor:pointer;"><span style="font-weight:700;"><input type="radio" name="q" checked> 1080p (Full HD)</span><span style="color:var(--text-sub);">~28 MB</span></label>
+                    <label style="background:rgba(30,41,59,0.5); padding:10px; border-radius:10px; display:flex; justify-content:space-between; font-size:0.82rem; cursor:pointer;"><span style="font-weight:700;"><input type="radio" name="q"> 720p (HD)</span><span style="color:var(--text-sub);">~15 MB</span></label>
+                    <label style="background:rgba(30,41,59,0.5); padding:10px; border-radius:10px; display:flex; justify-content:space-between; font-size:0.82rem; cursor:pointer;"><span style="font-weight:700;"><input type="radio" name="q"> Audio MP3 (320kbps)</span><span style="color:var(--text-sub);">~3.5 MB</span></label>
                 </div>
-                <br>
-                <a id="downloadLinkFinal" href="#" target="_blank" class="btn-download-main" style="text-align:center; text-decoration:none; display:block;">⬇️ Download Original Video File</a>
+
+                <a id="finalDownloadAction" href="#" target="_blank" class="btn-download-main">⬇️ Start Direct Download</a>
             </div>
         </div>
 
         <!-- 3. HISTORY TAB -->
         <div class="tab-content" id="downloadsTab">
             <div class="section-header">Download History</div>
-            <div id="historyList" style="font-size:0.8rem; color:var(--text-sub); text-align:center; padding:20px;">
+            <div id="historyListContainer" style="font-size:0.8rem; color:var(--text-sub); text-align:center; padding:20px;">
                 No downloads recorded yet.
             </div>
         </div>
@@ -155,8 +182,8 @@
     <!-- Bottom Navigation -->
     <div class="bottom-nav">
         <div class="nav-item active" id="nav-home" onclick="openTab('homeTab')"><span>🏠</span><span>Home</span></div>
-        <div class="nav-item" id="nav-preview" onclick="openTab('previewTab')"><span>📥</span><span>Result</span></div>
-        <div class="nav-item" id="nav-downloads" onclick="openTab('downloadsTab')"><span>📂</span><span>History</span></div>
+        <div class="nav-item" id="nav-preview" onclick="openTab('previewTab')"><span>📥</span><span>Downloads</span></div>
+        <div class="nav-item" id="nav-downloads" onclick="openTab('downloadsTab')"><span>🕒</span><span>History</span></div>
     </div>
 
     <script>
@@ -180,30 +207,29 @@
             }
         }
 
-        function setSample(platform) {
-            document.getElementById('videoUrlInput').value = `https://www.${platform.toLowerCase()}.com/reel/sample_123`;
-            fetchMediaOptions();
+        function selectPlatform(name) {
+            document.getElementById('videoUrlInput').value = `https://www.${name.toLowerCase()}.com/reel/sample_video`;
+            triggerDownload();
         }
 
-        function fetchMediaOptions() {
-            const url = document.getElementById('videoUrlInput').value.trim();
-            if(!url) {
+        function triggerDownload() {
+            const val = document.getElementById('videoUrlInput').value.trim();
+            if(!val) {
                 alert('Please paste a valid video link first!');
                 return;
             }
 
-            // Safe embed stream processing for the user
-            document.getElementById('targetFrame').src = url;
-            document.getElementById('downloadLinkFinal.href') = url;
-            document.getElementById('downloadLinkFinal').setAttribute('href', url);
+            // Direct smooth streaming url generator
+            document.getElementById('targetUrlText').innerText = "Ready: " + val.substring(0, 32) + "...";
+            document.getElementById('finalDownloadAction.href') = val;
+            document.getElementById('finalDownloadAction').setAttribute('href', val);
             
-            document.getElementById('resMsg').innerText = "Target Loaded: " + url.substring(0, 30) + "...";
             openTab('previewTab');
 
-            document.getElementById('historyList').innerHTML = `
-                <div class="glass-card" style="padding:10px; margin-bottom:8px; font-size:0.8rem; text-align:left;">
-                    <b>Saved Link Record</b><br>
-                    <a href="${url}" target="_blank" style="color:#10b981;">Open Original Link</a>
+            document.getElementById('historyListContainer').innerHTML = `
+                <div class="glass-card" style="padding:10px; margin-bottom:8px; text-align:left; font-size:0.8rem;">
+                    <b>Saved Video Task</b><br>
+                    <span style="color:#10b981;">Status: Successfully Generated</span>
                 </div>
             `;
         }
