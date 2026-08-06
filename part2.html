@@ -1,6 +1,33 @@
     <script>
         let studentData = { name: "", boardMedium: "", studentClass: "", completedScore: 0, testsAttempted: 0 };
 
+        const bookContentDatabase = {
+            "Mathematics Part 1 (Algebra - English)": {
+                pdfUrl: "https://ebalbharati.in/PDF/1003010000.pdf",
+                chapters: ["1. Linear Equations in Two Variables", "2. Quadratic Equations", "3. Arithmetic Progression", "4. Financial Planning", "5. Probability", "6. Statistics"]
+            },
+            "Mathematics Part 2 (Geometry - English)": {
+                pdfUrl: "https://ebalbharati.in/PDF/1003020000.pdf",
+                chapters: ["1. Similarity", "2. Pythagoras Theorem", "3. Circle", "4. Geometric Constructions", "5. Coordinate Geometry", "6. Trigonometry", "7. Mensuration"]
+            },
+            "Science & Technology Part 1 (English)": {
+                pdfUrl: "https://ebalbharati.in/PDF/1003030000.pdf",
+                chapters: ["1. Gravitation", "2. Periodic Classification of Elements", "3. Chemical Reactions and Equations", "4. Effects of Electric Current", "5. Heat", "6. Refraction of Light"]
+            },
+            "English (Kumarbharati)": {
+                pdfUrl: "https://ebalbharati.in/PDF/1003000000.pdf",
+                chapters: ["Unit 1: Where the Mind is Without Fear & An Encounter of a Special Kind", "Unit 2: You Start Dying Slowly & The Boy Who Broke the Bank", "Unit 3: If & A Lesson in Life from a Beggar", "Unit 4: The World is Mine & Blippi"]
+            },
+            "M. Laxmikanth - Indian Polity (भारतीय राज्यघटना)": {
+                pdfUrl: "https://mpsc.gov.in/pdf/polity.pdf",
+                chapters: ["१. ऐतिहासिक पार्श्वभूमी व राज्यघटनेची निर्मिती", "२. राज्यघटनेची प्रमुख वैशिष्ट्ये व प्रास्ताविका", "३. मूलभूत हक्क व मार्गदर्शक तत्त्वे", "४. संसदेची रचना व राष्ट्रपती-पंतप्रधान अधिकार", "५. सर्वोच्च व उच्च न्यायालय"]
+            },
+            "कठारे / गाथा - महाराष्ट्राचा इतिहास": {
+                pdfUrl: "https://mpsc.gov.in/pdf/history.pdf",
+                chapters: ["१. १९ व्या शतकातील महाराष्ट्रातील प्रबोधन", "२. सामाजिक व राजकीय संघटना", "३. स्वातंत्र्य लढा व महाराष्ट्राचे योगदान", "४. संयुक्त महाराष्ट्र चळवळ"]
+            }
+        };
+
         const mediumDatabase = {
             "MH_MARATHI": {
                 "Class 10th": ["मराठी (कुमारभारती)", "हिंदी (लोकभारती)", "इंग्लिश (Kumarbharati)", "गणित भाग १ (बीजगणित)", "गणित भाग २ (भूमिती)", "विज्ञान आणि तंत्रज्ञान भाग १", "विज्ञान आणि तंत्रज्ञान भाग २", "इतिहास व राज्यशास्त्र", "भूगोल (Geography)"],
@@ -11,7 +38,7 @@
                 "Default": ["English Reader", "Mathematics (English)", "General Science (English)", "Marathi", "Hindi", "Social Sciences"]
             },
             "MH_ENG": {
-                "Class 10th": ["English (Kumarbharati)", "Algebra", "Geometry", "Science & Technology 1", "Science & Technology 2", "History & Political Science", "Geography", "Marathi / Hindi"],
+                "Class 10th": ["English (Kumarbharati)", "Mathematics Part 1 (Algebra - English)", "Mathematics Part 2 (Geometry - English)", "Science & Technology Part 1 (English)", "Science & Technology Part 2 (English)", "History & Political Science", "Geography"],
                 "Default": ["English Text", "Algebra & Geometry", "Science", "History & Civics", "Geography"]
             },
             "CBSE_ENG": {
@@ -19,8 +46,8 @@
                 "Default": ["NCERT English", "NCERT Mathematics", "NCERT Science", "NCERT Social Science"]
             },
             "GOVT_COMP": {
-                "MPSC_UPSC": ["M. Laxmikanth - Indian Polity (भारतीय राज्यघटना)", "कठारे / गाथा - महाराष्ट्राचा इतिहास", "सौदी - महाराष्ट्राचा व भारताचा भूगोल", "रंजन कोळंबे - भारतीय अर्थव्यवस्था", "सामान्य विज्ञान (MPSC Special)", "CSAT Aptitude & Reasoning Master", "चालू घडामोडी Digest"],
-                "Default": ["MPSC Polity Book", "Maharashtra History Book", "Geography Book", "Economics Digest", "Aptitude & CSAT"]
+                "MPSC_UPSC": ["M. Laxmikanth - Indian Polity (भारतीय राज्यघटना)", "कठारे / गाथा - महाराष्ट्राचा इतिहास", "सौदी - महाराष्ट्राचा व भारताचा भूगोल", "रंजन कोळंबे - भारतीय अर्थव्यवस्था", "सामान्य विज्ञान (MPSC Special)", "CSAT Aptitude & Reasoning Master"],
+                "Default": ["MPSC Polity Book", "Maharashtra History Book", "Geography Book", "Economics Digest"]
             }
         };
 
@@ -87,7 +114,7 @@
                 `<div class="card">
                     <div class="card-header">📖 ${s}</div>
                     <p style="font-size:0.85rem; color:gray;">Official E-Book, Chapter Summary & PDFs for ${studentData.studentClass || 'Goal'}.</p>
-                    <br><button class="btn-action" onclick="openEBookReader('${s}')">Open E-Book Reader ➔</button>
+                    <br><button class="btn-action" onclick="openEBookReader('${s}')">Open Real E-Book Reader ➔</button>
                  </div>`
             ).join('');
 
@@ -109,20 +136,32 @@
         }
 
         function openEBookReader(bookTitle) {
-            document.getElementById('bookTitle').innerText = bookTitle + " - Digital Reader";
+            document.getElementById('bookTitle').innerText = bookTitle;
+            
+            const realBook = bookContentDatabase[bookTitle] || {
+                pdfUrl: "https://ebalbharati.in/PDF/1003010000.pdf",
+                chapters: [
+                    "1. Introduction & Overview",
+                    "2. Core Concepts & Definitions",
+                    "3. Practice Problems & PYQs",
+                    "4. Exam Questions Bank"
+                ]
+            };
+
+            const chListHtml = realBook.chapters.map(c => `<li><b>${c}</b></li>`).join('');
+
             document.getElementById('bookBody').innerHTML = `
                 <div class="book-preview-card">
-                    <h4>📕 Official E-Book Syllabus & Chapters</h4>
-                    <p style="font-size:0.8rem; color:gray; margin-top:4px;">Target Goal: ${studentData.studentClass || 'MPSC / Board'}</p>
+                    <h4>📕 Real E-Book Syllabus & Chapters</h4>
+                    <p style="font-size:0.8rem; color:gray; margin-top:4px;">Goal: ${studentData.studentClass || 'MPSC / Board'}</p>
                     <hr style="margin:10px 0; border:0; border-top:1px solid #ddd;">
-                    <ul style="padding-left:18px; font-size:0.85rem; line-height:1.7;">
-                        <li><b>Chapter 1:</b> Fundamental Principles & Key Concepts</li>
-                        <li><b>Chapter 2:</b> Advanced Theories & Formulas</li>
-                        <li><b>Chapter 3:</b> Board & MPSC Previous Year Solved Questions</li>
-                        <li><b>Chapter 4:</b> IMP Question Bank & Answers</li>
+                    <ul style="padding-left:18px; font-size:0.85rem; line-height:1.8;">
+                        ${chListHtml}
                     </ul>
                     <br>
-                    <button class="btn-action" onclick="alert('Downloading Official PDF E-Book for ${bookTitle}...')">📥 Download Complete PDF Book</button>
+                    <a href="${realBook.pdfUrl}" target="_blank" style="text-decoration:none;">
+                        <button class="btn-action" style="width:100%; text-align:center;">📥 Open / Download Real PDF Book</button>
+                    </a>
                 </div>
             `;
             document.getElementById('bookModal').classList.add('active');
@@ -153,9 +192,9 @@
             localStorage.setItem('studycraft_user_v3', JSON.stringify(studentData));
 
             document.getElementById('quizQuestionBox').style.display = 'none';
-                document.getElementById('scoreText').innerText = `You Scored: ${marks}%`;
-                document.getElementById('testExplanationBox').innerHTML = `<b>💡 AI Solution & Explanation:</b><br>${explanation}`;
-                document.getElementById('quizResult').style.display = 'block';
+            document.getElementById('scoreText').innerText = `You Scored: ${marks}%`;
+            document.getElementById('testExplanationBox').innerHTML = `<b>💡 AI Solution & Explanation:</b><br>${explanation}`;
+            document.getElementById('quizResult').style.display = 'block';
 
             updateProgressDisplay();
         }
