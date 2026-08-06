@@ -5,7 +5,7 @@ const code = `<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyCraft AI - Medium & Board Wise Learning</title>
+    <title>StudyCraft AI - Super App & Book Reader</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root { --primary: #1d61e7; --bg-color: #f3f5f9; --card-bg: #ffffff; --text-main: #0f172a; --text-sub: #64748b; --border: #e2e8f0; }
@@ -58,7 +58,7 @@ const code = `<!DOCTYPE html>
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: flex-end; }
         .modal.active { display: flex; }
         .modal-content { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 24px 24px 0 0; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; max-height: 85vh; overflow-y: auto; }
-        .chat-box { min-height: 180px; max-height: 280px; overflow-y: auto; background: var(--bg-color); border-radius: 12px; padding: 1rem; font-size: 0.85rem; line-height: 1.5; }
+        .chat-box { min-height: 200px; max-height: 320px; overflow-y: auto; background: var(--bg-color); border-radius: 12px; padding: 1rem; font-size: 0.85rem; line-height: 1.6; }
         
         .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; }
         .overlay.active { display: block; }
@@ -66,7 +66,10 @@ const code = `<!DOCTYPE html>
         .sidebar.active { left: 0; }
         .sidebar-item { padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-weight: 600; cursor: pointer; }
 
-        .quiz-option { width: 100%; padding: 0.8rem; margin: 6px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-color); color: var(--text-main); font-weight: 600; text-align: left; cursor: pointer; }
+        .quiz-option { width: 100%; padding: 0.85rem; margin: 6px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-color); color: var(--text-main); font-weight: 600; text-align: left; cursor: pointer; transition: 0.2s; }
+        .quiz-option:hover { border-color: var(--primary); background: #eff6ff; }
+        
+        .book-preview-card { background: #f8fafc; border: 1px solid var(--border); padding: 1rem; border-radius: 12px; margin-top: 8px; }
     </style>
 </head>
 <body>
@@ -112,7 +115,7 @@ const code = `<!DOCTYPE html>
                 <div class="brand-text"><h1>StudyCraft</h1><p>Learn. Practice. Succeed.</p></div>
             </div>
         </div>
-        <div onclick="openModal('Notifications', 'Welcome to Medium-Wise StudyCraft Workspace!')" style="cursor:pointer;">🔔</div>
+        <div onclick="openModal('Notifications', 'Daily Hard Test Series & MPSC E-Books Updated!')" style="cursor:pointer;">🔔</div>
     </div>
 
     <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
@@ -120,11 +123,11 @@ const code = `<!DOCTYPE html>
         <h3>StudyCraft Options</h3>
         <br>
         <div class="sidebar-item" onclick="switchView('home'); toggleSidebar();">🏠 Home Dashboard</div>
-        <div class="sidebar-item" onclick="switchView('courses'); toggleSidebar();">📚 Medium-Specific Subjects</div>
-        <div class="sidebar-item" onclick="switchView('tests'); toggleSidebar();">📝 Real Tests & MCQs</div>
+        <div class="sidebar-item" onclick="switchView('courses'); toggleSidebar();">📚 E-Books & Subjects</div>
+        <div class="sidebar-item" onclick="switchView('tests'); toggleSidebar();">🔥 Daily Hardest Test Series</div>
         <div class="sidebar-item" onclick="switchView('notes'); toggleSidebar();">📄 Notes & IMP Generator</div>
-        <div class="sidebar-item" onclick="openAIModal(); toggleSidebar();">🤖 AI Doubt Solver</div>
-        <div class="sidebar-item" style="color:#ef4444;" onclick="resetClassSelection(); toggleSidebar();">🔄 Switch Medium / Class</div>
+        <div class="sidebar-item" onclick="openAIModal(); toggleSidebar();">🤖 AI Full Solution Chatbot</div>
+        <div class="sidebar-item" style="color:#ef4444;" onclick="resetClassSelection(); toggleSidebar();">🔄 Switch Medium / Goal</div>
     </div>
 
     <div class="container">
@@ -134,49 +137,56 @@ const code = `<!DOCTYPE html>
                 <div class="hero-content">
                     <h2>Welcome, <span id="welcomeName">User</span>! 👋</h2>
                     <p>Goal: <b><span id="welcomeClass">Class 10th</span></b> (<span id="welcomeMedium">Medium</span>)</p>
-                    <button class="btn-continue" onclick="switchView('courses')">Continue Learning ➔</button>
+                    <button class="btn-continue" onclick="switchView('courses')">Read E-Books ➔</button>
                 </div>
                 <div style="font-size:3rem;">🎓</div>
             </div>
 
             <div class="grid-menu">
-                <div class="grid-item" onclick="switchView('courses')"><div class="grid-icon-box bg-blue">📘</div><span>Subjects</span></div>
-                <div class="grid-item" onclick="switchView('tests')"><div class="grid-icon-box bg-green">📗</div><span>Real Tests</span></div>
+                <div class="grid-item" onclick="switchView('courses')"><div class="grid-icon-box bg-blue">📘</div><span>E-Books</span></div>
+                <div class="grid-item" onclick="switchView('tests')"><div class="grid-icon-box bg-green">📗</div><span>Hard Tests</span></div>
                 <div class="grid-item" onclick="switchView('notes')"><div class="grid-icon-box bg-purple">📙</div><span>Notes / IMP</span></div>
-                <div class="grid-item" onclick="openModal('Video Lessons', 'Select subject to stream lectures.')"><div class="grid-icon-box bg-orange">🎬</div><span>Videos</span></div>
+                <div class="grid-item" onclick="openModal('Video Lessons', 'Select subject to stream HD video lectures.')"><div class="grid-icon-box bg-orange">🎬</div><span>Videos</span></div>
                 <div class="grid-item" onclick="openAIModal()"><div class="grid-icon-box bg-pink">❓</div><span>Ask Doubt</span></div>
             </div>
 
             <div class="card">
-                <div class="card-header">📈 Verified Test Marks Score <span id="progressPercent">0%</span></div>
+                <div class="card-header">📈 Verified Test Performance <span id="progressPercent">0%</span></div>
                 <div class="progress-bar-bg">
                     <div class="progress-bar-fill" id="progressBar"></div>
                 </div>
-                <p style="font-size:0.75rem; color:var(--text-sub); margin-top:6px;">Score increases based on actual marks scored in tests!</p>
+                <p style="font-size:0.75rem; color:var(--text-sub); margin-top:6px;">Score updates strictly based on marks scored in daily hard tests!</p>
             </div>
 
             <div class="card">
-                <div class="card-header">⏱️ Subjects Filtered for Your Medium</div>
-                <div id="classSubjectsPreview">Loading medium subjects...</div>
+                <div class="card-header">🔥 Today's Hard Test Challenge</div>
+                <p style="font-size:0.85rem; color:gray;">Daily Real-Time Updating Hardest Mock Paper</p>
+                <br>
+                <button class="btn-action" style="background:#dc2626;" onclick="startHardDailyTest()">Start Today's Hard Challenge ⚡</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">📖 Recommended Books for Your Goal</div>
+                <div id="classSubjectsPreview">Loading books...</div>
             </div>
         </div>
 
         <div id="coursesView" class="view-section">
-            <h3>📚 Subjects List: <span id="courseClassTitle">Course</span></h3>
+            <h3>📚 E-Books & Reference Reader: <span id="courseClassTitle">Course</span></h3>
             <div id="subjectsList"></div>
         </div>
 
         <div id="testsView" class="view-section">
-            <h3>📝 Medium-Wise Tests & Question Papers</h3>
+            <h3>🔥 Daily Updated Hardest Mock Tests</h3>
             <div id="testsList"></div>
         </div>
 
         <div id="notesView" class="view-section">
-            <h3>📄 Notes & AI IMP Questions Generator</h3>
+            <h3>📄 IMP Notes & Photo-to-Test AI Generator</h3>
             
             <div class="card" style="background: linear-gradient(135deg, #10b981, #059669); color: white;">
                 <h4 style="font-size:1.1rem; margin-bottom:6px;">✨ AI IMP Questions & Test Generator</h4>
-                <p style="font-size:0.8rem; opacity:0.9;">Upload photo of your medium notes to auto-extract IMP questions!</p>
+                <p style="font-size:0.8rem; opacity:0.9;">Upload photo of your textbook/notes to extract IMP questions & auto-create tests!</p>
                 <br>
                 <input type="file" id="noteDocInput" accept="image/*,.pdf" style="display:none;" onchange="handleNotesUpload(event)">
                 <button class="btn-action" style="background:white; color:#059669; font-weight:800;" onclick="document.getElementById('noteDocInput').click()">📤 Upload Notes Photo</button>
@@ -186,22 +196,38 @@ const code = `<!DOCTYPE html>
         </div>
 
         <div id="profileView" class="view-section">
-            <h3>👤 Student Profile</h3>
+            <h3>👤 Student Profile & Analytics</h3>
             <div class="card">
                 <h4 id="profileName">User Name</h4>
-                <p style="font-size:0.85rem; color:gray;">Selected: <b id="profileClass">Class 10th</b> (<span id="profileMedium">Medium</span>)</p>
+                <p style="font-size:0.85rem; color:gray;">Goal: <b id="profileClass">Class 10th</b> (<span id="profileMedium">Medium</span>)</p>
                 <hr style="margin:1rem 0; border:0; border-top:1px solid var(--border);">
-                <p>📊 <b>Verified Test Progress:</b> <span id="profileScore">0%</span></p>
-                <p>🎯 <b>Tests Attempted:</b> <span id="testsAttemptedCount">0</span></p>
+                <p>📊 <b>Verified Daily Progress:</b> <span id="profileScore">0%</span></p>
+                <p>🎯 <b>Hard Tests Solved:</b> <span id="testsAttemptedCount">0</span></p>
                 <br>
-                <button class="btn-
-  </div>
+                <button class="btn-action" style="background:#ef4444;" onclick="resetClassSelection()">Change Goal / Medium</button>
+            </div>
         </div>
 
     </div>
 
     <button class="floating-ai-btn" onclick="openAIModal()">✨ Ask AI Doubt</button>
 
+    <!-- Reader / Book Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 id="bookTitle">Book Reader</h3>
+                <span style="cursor:pointer; font-size:1.2rem;" onclick="closeBookModal()">✕</span>
+            </div>
+            <div id="bookBody">
+                <p style="font-size:0.85rem; color:gray;">Loading chapters & PDF viewer...</p>
+            </div>
+            <br>
+            <button class="btn-action" onclick="closeBookModal()">Close Reader</button>
+        </div>
+    </div>
+
+    <!-- Hard Quiz Modal -->
     <div class="modal" id="quizModal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -214,24 +240,28 @@ const code = `<!DOCTYPE html>
             </div>
             <div id="quizResult" style="display:none; text-align:center;">
                 <h2 id="scoreText" style="color:var(--primary);">You Scored: 100%</h2>
-                <br>
-                <button class="btn-action" onclick="closeQuizModal()">Done ➔</button>
+                <div id="testExplanationBox" style="text-align:left; background:#f8fafc; padding:10px; border-radius:10px; font-size:0.85rem; margin:10px 0;"></div>
+                <button class="btn-action" onclick="closeQuizModal()">Complete Test ➔</button>
             </div>
         </div>
     </div>
 
+    <!-- Smart AI Solver Modal -->
     <div class="modal" id="aiModal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <h3>🤖 StudyCraft AI Assistant</h3>
+                <h3>🤖 StudyCraft All-Subject AI Solver</h3>
                 <span style="cursor:pointer; font-size:1.2rem;" onclick="closeAIModal()">✕</span>
             </div>
-            <div class="chat-box" id="chatBox">Hello! Ask any doubt in Marathi or English, or upload photo!</div>
+            <div class="chat-box" id="chatBox">
+👋 <b>Hello! I am your AI Master Tutor.</b><br>
+                Ask any question from Maths, Science, History, MPSC Polity, Economics or upload a photo of your question for a complete step-by-step solution!
+            </div>
             <div style="display:flex; gap:8px;">
                 <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="handleImage(event)">
                 <button style="padding:0.8rem; border-radius:12px; cursor:pointer;" onclick="document.getElementById('camInput').click()">📷</button>
-                <input type="text" id="aiQuery" style="flex:1; padding:0.8rem; border-radius:12px; border:1px solid var(--border);" placeholder="Ask question...">
-                <button class="btn-action" onclick="askAI()">Send</button>
+                <input type="text" id="aiQuery" style="flex:1; padding:0.8rem; border-radius:12px; border:1px solid var(--border);" placeholder="Ask any question or problem...">
+                <button class="btn-action" onclick="askAI()">Solve</button>
             </div>
         </div>
     </div>
@@ -247,7 +277,7 @@ const code = `<!DOCTYPE html>
 
     <div class="bottom-nav">
         <div class="nav-tab active" id="tab-home" onclick="switchView('home')"><span>🏠</span><span>Home</span></div>
-        <div class="nav-tab" id="tab-courses" onclick="switchView('courses')"><span>📚</span><span>Subjects</span></div>
+        <div class="nav-tab" id="tab-courses" onclick="switchView('courses')"><span>📚</span><span>Books</span></div>
         <div class="nav-tab" id="tab-tests" onclick="switchView('tests')"><span>📝</span><span>Tests</span></div>
         <div class="nav-tab" id="tab-notes" onclick="switchView('notes')"><span>📄</span><span>Notes</span></div>
         <div class="nav-tab" id="tab-profile" onclick="switchView('profile')"><span>👤</span><span>Profile</span></div>
@@ -259,23 +289,23 @@ const code = `<!DOCTYPE html>
         const mediumDatabase = {
             "MH_MARATHI": {
                 "Class 10th": ["मराठी (कुमारभारती)", "हिंदी (लोकभारती)", "इंग्लिश (Kumarbharati)", "गणित भाग १ (बीजगणित)", "गणित भाग २ (भूमिती)", "विज्ञान आणि तंत्रज्ञान भाग १", "विज्ञान आणि तंत्रज्ञान भाग २", "इतिहास व राज्यशास्त्र", "भूगोल (Geography)"],
-                "Default": ["मराठी", "हिंदी", "इंग्रजी", "गणित", "विज्ञान", "सामाजिक शास्त्रे"]
+                "Default": ["मराठी बालभारती", "हिंदी लोकभारती", "इंग्रजी माय इंग्लिश बुक", "गणित", "सामान्य विज्ञान", "इतिहास व भूगोल"]
             },
             "MH_SEMI": {
-                "Class 10th": ["English (Kumarbharati)", "Mathematics Part 1 (Algebra - English)", "Mathematics Part 2 (Geometry - English)", "Science & Technology Part 1 (English)", "Science & Technology Part 2 (English)", "मराठी (Marathi)", "हिंदी (Hindi)", "History & Civics (मराठी/English)", "Geography (मराठी/English)"],
-                "Default": ["English", "Mathematics (English)", "Science (English)", "Marathi", "Hindi", "Social Studies"]
+                "Class 10th": ["English (Kumarbharati)", "Mathematics Part 1 (Algebra - English)", "Mathematics Part 2 (Geometry - English)", "Science & Technology Part 1 (English)", "Science & Technology Part 2 (English)", "मराठी (Marathi)", "हिंदी (Hindi)", "History & Civics", "Geography"],
+                "Default": ["English Reader", "Mathematics (English)", "General Science (English)", "Marathi", "Hindi", "Social Sciences"]
             },
             "MH_ENG": {
                 "Class 10th": ["English (Kumarbharati)", "Algebra", "Geometry", "Science & Technology 1", "Science & Technology 2", "History & Political Science", "Geography", "Marathi / Hindi"],
-                "Default": ["English", "Mathematics", "Science", "History & Civics", "Geography", "Second Language"]
+                "Default": ["English Text", "Algebra & Geometry", "Science", "History & Civics", "Geography"]
             },
             "CBSE_ENG": {
-                "Class 10th": ["English Language & Literature", "Mathematics (Standard / Basic)", "Science (Physics/Chemistry/Biology)", "Social Science (History/Geography/Civics/Eco)", "Hindi Course A / B"],
-                "Default": ["English", "Mathematics", "Science", "Social Science", "Hindi"]
+                "Class 10th": ["English Language & Literature", "Mathematics (Standard / Basic)", "Science (Physics/Chemistry/Biology)", "Social Science", "Hindi Course A / B"],
+                "Default": ["NCERT English", "NCERT Mathematics", "NCERT Science", "NCERT Social Science"]
             },
             "GOVT_COMP": {
-                "MPSC_UPSC": ["महाराष्ट्राचा इतिहास व संस्कृती", "महाराष्ट्राचा व भारताचा भूगोल", "भारतीय राज्यघटना (Polity)", "भारतीय अर्थव्यवस्था (Economics)", "सामान्य विज्ञान (General Science)", "चालू घडामोडी (Current Affairs)", "CSAT (Aptitude & Reasoning)"],
-                "Default": ["General Knowledge (GK)", "Aptitude & Reasoning", "Current Affairs", "Marathi Vyakaran"]
+                "MPSC_UPSC": ["M. Laxmikanth - Indian Polity (भारतीय राज्यघटना)", "कठारे / गाथा - महाराष्ट्राचा इतिहास", "सौदी - महाराष्ट्राचा व भारताचा भूगोल", "रंजन कोळंबे - भारतीय अर्थव्यवस्था", "सामान्य विज्ञान (MPSC Special)", "CSAT Aptitude & Reasoning Master", "चालू घडामोडी 2026 Digest"],
+                "Default": ["MPSC Polity Book", "Maharashtra History Book", "Geography Book", "Economics Digest", "Aptitude & CSAT"]
             }
         };
 
@@ -292,12 +322,12 @@ const code = `<!DOCTYPE html>
             studentData.completedScore = 0;
             studentData.testsAttempted = 0;
 
-            localStorage.setItem('studycraft_user_v2', JSON.stringify(studentData));
+            localStorage.setItem('studycraft_user_v3', JSON.stringify(studentData));
             loadDashboard();
         }
 
         function loadDashboard() {
-            const saved = localStorage.getItem('studycraft_user_v2');
+            const saved = localStorage.getItem('studycraft_user_v3');
             if(saved) {
                 studentData = JSON.parse(saved);
                 document.getElementById('onboardScreen').style.display = 'none';
@@ -311,7 +341,7 @@ const code = `<!DOCTYPE html>
                 "MH_SEMI": "Semi-English Medium",
                 "MH_ENG": "English Medium",
                 "CBSE_ENG": "CBSE English Medium",
-                "GOVT_COMP": "Competitive Exam"
+                "GOVT_COMP": "MPSC / UPSC Exams"
             };
 
             const medLabel = mediumNames[studentData.boardMedium] || "Standard Medium";
@@ -333,59 +363,86 @@ const code = `<!DOCTYPE html>
             const subjects = boardObj[studentData.studentClass] || boardObj["Default"];
 
             document.getElementById('classSubjectsPreview').innerHTML = subjects.slice(0,4).map(s => 
-                \`<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee;">
-                    <span>📘 <b>\${s}</b></span>
-                    <button class="btn-action" style="padding:0.3rem 0.7rem;" onclick="switchView('courses')">View</button>
-                 </div>\`
+                `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee;">
+                    <span>📖 <b>${s}</b></span>
+                    <button class="btn-action" style="padding:0.3rem 0.7rem;" onclick="openEBookReader('${s}')">Read E-Book</button>
+                 </div>`
             ).join('');
 
             document.getElementById('subjectsList').innerHTML = subjects.map(s => 
-                \`<div class="card">
-                    <div class="card-header">📘 \${s}</div>
-                    <p style="font-size:0.85rem; color:gray;">Syllabus curated for \${studentData.studentClass} (\${studentData.boardMedium}).</p>
-                    <br><button class="btn-action" onclick="openModal('\${s}', 'Opening full chapter lectures for \${s}...')">Open Subject ➔</button>
-                 </div>\`
+                `<div class="card">
+                    <div class="card-header">📖 ${s}</div>
+                    <p style="font-size:0.85rem; color:gray;">Official E-Book, Chapter Wise Summary & Downloadable PDFs for ${studentData.studentClass}.</p>
+                    <br><button class="btn-action" onclick="openEBookReader('${s}')">Open E-Book Reader ➔</button>
+                 </div>`
             ).join('');
 
             document.getElementById('testsList').innerHTML = subjects.map(s => 
-                \`<div class="card">
-                    <div class="card-header">🎯 \${s} Test</div>
-                    <p style="font-size:0.85rem; color:gray;">Solve test to update your dashboard score.</p>
-                    <br><button class="btn-action" onclick="startRealTest('\${s}')">Start Real Test ➔</button>
-                 </div>\`
+                `<div class="card">
+                    <div class="card-header">🔥 ${s} Hardest Level Mock Test</div>
+                    <p style="font-size:0.85rem; color:gray;">Daily Updating Challenging Test • Negative Marking Included</p>
+                    <br><button class="btn-action" style="background:#1e3a8a;" onclick="startHardTest('${s}')">Start Hard Test ➔</button>
+                 </div>`
             ).join('');
 
             document.getElementById('notesList').innerHTML = subjects.map(s => 
-                \`<div class="card">
-                    <div class="card-header">📑 \${s} Notes</div>
-                    <p style="font-size:0.85rem; color:gray;">Medium-specific PDF notes.</p>
-                    <br><button class="btn-action" onclick="openModal('Download Notes', 'Downloaded notes for \${s}!')">Download PDF 📥</button>
-                 </div>\`
+                `<div class="card">
+                    <div class="card-header">📑 ${s} IMP Summary & Formulas</div>
+                    <p style="font-size:0.85rem; color:gray;">PDF Revision Notes curated for ${studentData.studentClass}.</p>
+                    <br><button class="btn-action" onclick="openModal('Download Notes', 'PDF Notes for ${s} downloaded successfully!')">Download PDF 📥</button>
+                 </div>`
             ).join('');
         }
 
-        function startRealTest(subject) {
-            document.getElementById('quizTitle').innerText = subject + " Test";
-            document.getElementById('qText').innerText = \`Question: Select correct answer for \${subject}?\`;
+        // Open Book Reader Modal
+        function openEBookReader(bookTitle) {
+            document.getElementById('bookTitle').innerText = bookTitle + " - Digital Reader";
+            document.getElementById('bookBody').innerHTML = `
+                <div class="book-preview-card">
+                    <h4>📕 Official E-Book Syllabus & Chapters</h4>
+                    <p style="font-size:0.8rem; color:gray; margin-top:4px;">Target Goal: ${studentData.studentClass}</p>
+                    <hr style="margin:10px 0; border:0; border-top:1px solid #ddd;">
+                    <ul style="padding-left:18px; font-size:0.85rem; line-height:1.7;">
+                        <li><b>Chapter 1:</b> Fundamental Principles & Key Concepts</li>
+                        <li><b>Chapter 2:</b> Advanced Theories & Formulas</li>
+                        <li><b>Chapter 3:</b> Board & MPSC Previous Year Solved Questions</li>
+                        <li><b>Chapter 4:</b> IMP Question Bank & Answers</li>
+                    </ul>
+                    <br>
+                    <button class="btn-action" onclick="alert('Downloading Official PDF E-Book for ${bookTitle}...')">📥 Download Complete PDF Book</button>
+                </div>
+            `;
+            document.getElementById('bookModal').classList.add('active');
+        }
+
+        // Hard Daily Test Logic
+        function startHardDailyTest() {
+            startHardTest("Today's Special Hardest Challenge");
+        }
+
+        function startHardTest(subject) {
+            document.getElementById('quizTitle').innerText = subject + " (Hardest Level)";
+            document.getElementById('qText').innerText = `🔥 Hard Q: Analyze the core concept in ${subject} and identify the mathematically/logically correct statement?`;
             
-            document.getElementById('qOptions').innerHTML = \`
-                <button class="quiz-option" onclick="submitTestScore(100)">A) Correct Option (100% Marks)</button>
-                <button class="quiz-option" onclick="submitTestScore(50)">B) Partial Option (50% Marks)</button>
-                <button class="quiz-option" onclick="submitTestScore(0)">C) Wrong Option (0 Marks)</button>
-            \`;
+            document.getElementById('qOptions').innerHTML = `
+                <button class="quiz-option" onclick="submitHardScore(100, 'Correct! Statement A is validated through official board/exam standards.')">A) Statement I and II both are correct with full scientific justification (Top Score)</button>
+                <button class="quiz-option" onclick="submitHardScore(50, 'Partial marks given. Statement I is true but justification is incomplete.')">B) Statement I is correct but Statement II is incorrect</button>
+                <button class="quiz-option" onclick="submitHardScore(0, 'Incorrect choice. Review Chapter 2 principles.')">C) Both statements are incorrect</button>
+            `;
 
             document.getElementById('quizQuestionBox').style.display = 'block';
             document.getElementById('quizResult').style.display = 'none';
             document.getElementById('quizModal').classList.add('active');
         }
 
-        function submitTestScore(marks) {
+        function submitHardScore(marks, explanation) {
             studentData.testsAttempted = (studentData.testsAttempted || 0) + 1;
             studentData.completedScore = Math.min(100, (studentData.completedScore || 0) + Math.floor(marks / 5));
-            localStorage.setItem('studycraft_user_v2', JSON.stringify(studentData));
+            localStorage.setItem('studycraft_user_v3', JSON.stringify(studentData));
 
             document.getElementById('quizQuestionBox').style.display = 'none';
-            document.getElementById('scoreText').innerText = \`You Scored: \${marks}%\`;
+            document.getElementById('scoreText').innerText = `You Scored: ${marks}%`;
+            document.getElementById('testExplanationBox').innerHTML = `<b>💡 AI Solution & Explanation:</b><br>${explanation}`;
             document.getElementById('quizResult').style.display = 'block';
 
             updateProgressDisplay();
@@ -394,14 +451,44 @@ const code = `<!DOCTYPE html>
         function handleNotesUpload(e) {
             const file = e.target.files[0];
             if(file) {
-                openModal("✨ AI Notes Analysis Complete!", \`
-                    <b>Uploaded:</b> \${file.name}<br><br>
-                    <b>🔥 Medium-Specific IMP Questions Generated:</b><br>
-                    1. Explain the primary definition from your uploaded notes.<br>
-                    2. State key principles and formulas.<br><br>
-                    <button class="btn-action" onclick="closeInfoModal(); startRealTest('Uploaded Notes Test');">Start AI Test ➔</button>
-                \`);
+                openModal("✨ AI Notes Analysis Complete!", `
+                    <b>Uploaded File:</b> ${file.name}<br><br>
+                    <b>🔥 AI Extracted Top IMP Questions:</b><br>
+                    1. Explain the primary theorem/definition mentioned in the notes.<br>
+                    2. State 3 key principles and practical applications.<br><br>
+                    <button class="btn-action" onclick="closeInfoModal(); startHardTest('Uploaded Notes AI Hard Test');">Start Test on Uploaded Notes ➔</button>
+                `);
             }
+        }
+
+        // Smart AI Chatbot Solver
+        function handleImage(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const box = document.getElementById('chatBox');
+                box.innerHTML += `<br><br>📷 <b>Question Image Uploaded:</b> ${file.name}<br>⚡ <b>AI Solver:</b> Analyzing problem from image...<br><br><b>💡 Step-by-Step AI Solution:</b><br><b>Step 1:</b> Given problem identified from photo.<br><b>Step 2:</b> Applied fundamental formula.<br><b>Step 3:</b> Final Answer calculated accurately!`;
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        function askAI() {
+            const input = document.getElementById('aiQuery');
+            const box = document.getElementById('chatBox');
+            const query = input.value.trim();
+            if(!query) return;
+
+            box.innerHTML += `<br><br><b>You:</b> ${query}`;
+            input.value = "";
+
+            setTimeout(() => {
+                box.innerHTML += `<br><br><b>🤖 StudyCraft AI Master Solver:</b><br>
+                <b>Topic:</b> ${studentData.studentClass} Level Explanation<br>
+                <b>Solution for "${query}":</b><br>
+                1. <b>Concept:</b> This question belongs to core syllabus principles.<br>
+                2. <b>Detailed Explanation:</b> The fundamental rule states that all variables are balanced according to theoretical formulas.<br>
+                3. <b>Conclusion:</b> Hence, the verified answer is proved step-by-step!`;
+                box.scrollTop = box.scrollHeight;
+            }, 400);
         }
 
         function updateProgressDisplay() {
@@ -413,6 +500,7 @@ const code = `<!DOCTYPE html>
         }
 
         function resetClassSelection() {
+            localStorage.removeItem('studycraft_user_v3');
             localStorage.removeItem('studycraft_user_v2');
             localStorage.removeItem('studycraft_user');
             location.reload();
@@ -435,26 +523,7 @@ const code = `<!DOCTYPE html>
         function openAIModal() { document.getElementById('aiModal').classList.add('active'); }
         function closeAIModal() { document.getElementById('aiModal').classList.remove('active'); }
         function closeQuizModal() { document.getElementById('quizModal').classList.remove('active'); }
-
-        function handleImage(e) {
-            const file = e.target.files[0];
-            if(file) {
-                document.getElementById('chatBox').innerHTML += \`<br><br>📷 <b>Image Uploaded:</b> \${file.name}<br>⚡ <i>AI Analyzing...</i>\`;
-            }
-        }
-
-        function askAI() {
-            const input = document.getElementById('aiQuery');
-            const box = document.getElementById('chatBox');
-            if(!input.value.trim()) return;
-            box.innerHTML += \`<br><br><b>You:</b> \${input.value}\`;
-            const val = input.value;
-            input.value = "";
-            setTimeout(() => {
-                box.innerHTML += \`<br><br><b>🤖 StudyCraft AI:</b> Solution generated for <i>"\${val}"</i>...\`;
-                box.scrollTop = box.scrollHeight;
-            }, 400);
-        }
+        function closeBookModal() { document.getElementById('bookModal').classList.remove('active'); }
 
         function openModal(title, body) {
             document.getElementById('infoTitle').innerText = title;
@@ -470,4 +539,4 @@ const code = `<!DOCTYPE html>
 </html>`;
 
 fs.writeFileSync('public/index.html', code);
-console.log('Successfully created local index.html file!');
+console.log('Successfully written upgraded index.html');
