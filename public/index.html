@@ -110,7 +110,7 @@
                 <div class="brand-text"><h1>StudyCraft</h1><p>Learn. Practice. Succeed.</p></div>
             </div>
         </div>
-        <div onclick="openModal('Notifications', 'Welcome to Medium-Wise StudyCraft Workspace!')" style="cursor:pointer;">🔔</div>
+        <div onclick="openEBookReader('Notifications', 'Welcome to Medium-Wise StudyCraft Workspace!')" style="cursor:pointer;">🔔</div>
     </div>
 
     <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
@@ -141,7 +141,7 @@
                 <div class="grid-item" onclick="switchView('courses')"><div class="grid-icon-box bg-blue">📘</div><span>Subjects</span></div>
                 <div class="grid-item" onclick="switchView('tests')"><div class="grid-icon-box bg-green">📗</div><span>Real Tests</span></div>
                 <div class="grid-item" onclick="switchView('notes')"><div class="grid-icon-box bg-purple">📙</div><span>Notes / IMP</span></div>
-                <div class="grid-item" onclick="openModal('Video Lessons', 'Select subject to stream lectures.')"><div class="grid-icon-box bg-orange">🎬</div><span>Videos</span></div>
+                <div class="grid-item" onclick="openEBookReader('Video Lessons', 'Select subject to stream lectures.')"><div class="grid-icon-box bg-orange">🎬</div><span>Videos</span></div>
                 <div class="grid-item" onclick="openAIModal()"><div class="grid-icon-box bg-pink">❓</div><span>Ask Doubt</span></div>
             </div>
 
@@ -341,7 +341,7 @@
                 `<div class="card">
                     <div class="card-header">📘 ${s}</div>
                     <p style="font-size:0.85rem; color:gray;">Syllabus curated for ${studentData.studentClass} (${studentData.boardMedium}).</p>
-                    <br><button class="btn-action" onclick="openModal('${s}', 'Opening full chapter lectures for ${s}...')">Open Subject ➔</button>
+                    <br><button class="btn-action" onclick="openEBookReader('${s}', 'Opening full chapter lectures for ${s}...')">Open Subject ➔</button>
                  </div>`
             ).join('');
 
@@ -357,7 +357,7 @@
                 `<div class="card">
                     <div class="card-header">📑 ${s} Notes</div>
                     <p style="font-size:0.85rem; color:gray;">Medium-specific PDF notes.</p>
-                    <br><button class="btn-action" onclick="openModal('Download Notes', 'Downloaded notes for ${s}!')">Download PDF 📥</button>
+                    <br><button class="btn-action" onclick="openEBookReader('Download Notes', 'Downloaded notes for ${s}!')">Download PDF 📥</button>
                  </div>`
             ).join('');
         }
@@ -392,7 +392,7 @@
         function handleNotesUpload(e) {
             const file = e.target.files[0];
             if(file) {
-                openModal("✨ AI Notes Analysis Complete!", `
+                openEBookReader("✨ AI Notes Analysis Complete!", `
                     <b>Uploaded:</b> ${file.name}<br><br>
                     <b>🔥 Medium-Specific IMP Questions Generated:</b><br>
                     1. Explain the primary definition from your uploaded notes.<br>
@@ -454,7 +454,7 @@
             }, 400);
         }
 
-        function openModal(title, body) {
+        function openEBookReader(title, body) {
             document.getElementById('infoTitle').innerText = title;
             document.getElementById('infoBody').innerHTML = body;
             document.getElementById('infoModal').classList.add('active');
