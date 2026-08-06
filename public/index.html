@@ -6,27 +6,11 @@
     <title>StudyCraft - Learn. Practice. Succeed.</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #1d61e7;
-            --primary-dark: #0f2b5c;
-            --bg-color: #f3f5f9;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-sub: #64748b;
-            --border: #e2e8f0;
-        }
-
-        body.dark-mode {
-            --bg-color: #080d1a;
-            --card-bg: #121a2b;
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-            --border: rgba(255, 255, 255, 0.08);
-        }
-
+        :root { --primary: #1d61e7; --bg-color: #f3f5f9; --card-bg: #ffffff; --text-main: #0f172a; --text-sub: #64748b; --border: #e2e8f0; }
+        body.dark-mode { --bg-color: #080d1a; --card-bg: #121a2b; --text-main: #f8fafc; --text-sub: #94a3b8; --border: rgba(255, 255, 255, 0.08); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
         body { background: var(--bg-color); color: var(--text-main); min-height: 100vh; padding-bottom: 90px; }
-
+        
         /* Header */
         .app-header { background: var(--card-bg); padding: 0.8rem 1.2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
         .header-left { display: flex; align-items: center; gap: 12px; }
@@ -35,321 +19,232 @@
         .logo-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
         .brand-text h1 { font-size: 1.1rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
         .brand-text p { font-size: 0.65rem; color: var(--text-sub); font-weight: 500; }
-        .notif-bell { position: relative; font-size: 1.3rem; cursor: pointer; }
-        .notif-badge { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; }
 
-        /* Main Screen Layout */
-        .container { max-width: 600px; margin: 0 auto; padding: 1rem; display: flex; flex-direction: column; gap: 1.2rem; }
+        /* Container & Views */
+        .container { max-width: 600px; margin: 0 auto; padding: 1rem; }
+        .view-section { display: none; flex-direction: column; gap: 1.2rem; }
+        .view-section.active { display: flex; }
 
         /* Hero Banner */
-        .hero-banner { background: linear-gradient(135deg, #0d2a5c, #1a4fba); border-radius: 20px; padding: 1.5rem; color: white; position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px -5px rgba(29, 97, 231, 0.3); }
-        .hero-content { max-width: 60%; z-index: 2; }
-        .hero-content h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.4rem; }
+        .hero-banner { background: linear-gradient(135deg, #0d2a5c, #1a4fba); border-radius: 20px; padding: 1.5rem; color: white; display: flex; justify-content: space-between; align-items: center; }
+        .hero-content h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
         .hero-content p { font-size: 0.8rem; opacity: 0.85; margin-bottom: 1.2rem; }
-        .btn-continue { background: #1d61e7; color: white; border: none; padding: 0.65rem 1.1rem; border-radius: 12px; font-weight: 600; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        .hero-graphics { font-size: 4rem; z-index: 2; }
+        .btn-continue { background: #1d61e7; color: white; border: none; padding: 0.65rem 1.1rem; border-radius: 12px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
 
-        /* Quick Grid Icons */
+        /* Grid Icons */
         .grid-menu { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; text-align: center; }
         .grid-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 0.8rem 0.2rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: 0.2s; }
-        .grid-item:hover { transform: translateY(-2px); }
+        .grid-item:active { transform: scale(0.95); }
         .grid-icon-box { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
         .grid-item span { font-size: 0.7rem; font-weight: 600; color: var(--text-main); }
+        .bg-blue { background: #eff6ff; color: #2563eb; } .bg-green { background: #f0fdf4; color: #16a34a; } .bg-purple { background: #faf5ff; color: #9333ea; } .bg-orange { background: #fff7ed; color: #ea580c; } .bg-pink { background: #fdf2f8; color: #db2777; }
 
-        /* Icon Colors matching Image */
-        .bg-blue { background: #eff6ff; color: #2563eb; }
-        .bg-green { background: #f0fdf4; color: #16a34a; }
-        .bg-purple { background: #faf5ff; color: #9333ea; }
-        .bg-orange { background: #fff7ed; color: #ea580c; }
-        .bg-pink { background: #fdf2f8; color: #db2777; }
-
-        /* Section Headings */
-        .section-header { display: flex; justify-content: space-between; align-items: center; }
-        .section-title { font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
-        .view-all { font-size: 0.78rem; color: var(--primary); font-weight: 600; text-decoration: none; }
-
-        /* Card Base */
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
-
-        /* Progress Card */
-        .progress-wrapper { display: flex; align-items: center; gap: 1.2rem; }
-        .progress-circle { position: relative; width: 85px; height: 85px; flex-shrink: 0; }
-        .progress-circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-        .progress-circle circle { fill: none; stroke-width: 8; stroke-linecap: round; }
-        .circle-bg { stroke: #e2e8f0; }
-        .circle-bar { stroke: var(--primary); stroke-dasharray: 220; stroke-dashoffset: 55; }
-        .circle-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-        .circle-text strong { font-size: 1.1rem; font-weight: 800; color: var(--text-main); line-height: 1; }
-        .circle-text span { font-size: 0.55rem; color: var(--text-sub); }
-
-        .progress-info { flex: 1; }
-        .progress-info p { font-size: 0.8rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; }
-        .bar-bg { width: 100%; height: 6px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 0.8rem; }
-        .bar-fill { height: 100%; width: 75%; background: var(--primary); border-radius: 10px; }
-        .stats-row { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 0.6rem; margin-top: 0.4rem; }
-        .stat-item { text-align: center; }
-        .stat-item h4 { font-size: 1rem; font-weight: 700; color: var(--text-main); }
-        .stat-item p { font-size: 0.65rem; color: var(--text-sub); }
-
-        /* Item Cards */
-        .item-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-        .item-left { display: flex; align-items: center; gap: 12px; }
-        .item-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
-        .item-details h4 { font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 2px; }
-        .item-details p { font-size: 0.72rem; color: var(--text-sub); }
-        .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); padding: 0.45rem 0.9rem; border-radius: 10px; font-weight: 700; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
-
-        /* Sidebar Drawer */
-        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); z-index: 998; }
-        .overlay.active { display: block; }
-        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: var(--card-bg); padding: 1.5rem; border-right: 1px solid var(--border); transition: 0.3s; z-index: 999; overflow-y: auto; }
-        .sidebar.active { left: 0; }
-        .sidebar-section { margin-bottom: 1.2rem; }
-        .sidebar-section h5 { font-size: 0.72rem; text-transform: uppercase; color: var(--text-sub); margin-bottom: 0.5rem; letter-spacing: 0.5px; }
-        .sidebar-menu { list-style: none; }
-        .sidebar-menu li { padding: 0.65rem 0.8rem; color: var(--text-main); font-size: 0.85rem; font-weight: 600; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-        .sidebar-menu li:hover, .sidebar-menu li.active { background: #eff6ff; color: var(--primary); }
-
-        /* Floating AI Button */
-        .floating-ai-btn { position: fixed; bottom: 80px; right: 20px; background: linear-gradient(135deg, #1d61e7, #6366f1); color: white; border: none; padding: 0.8rem 1.2rem; border-radius: 30px; font-weight: 700; font-size: 0.85rem; cursor: pointer; box-shadow: 0 8px 20px rgba(29, 97, 231, 0.4); display: flex; align-items: center; gap: 8px; z-index: 400; }
+        /* Card Styles */
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem; margin-bottom: 0.8rem; }
+        .card-header { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center; }
+        .btn-action { background: var(--primary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 10px; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
 
         /* Bottom Nav */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 0.6rem 0; z-index: 500; }
-        .nav-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-sub); font-size: 0.68rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+        .nav-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-sub); font-size: 0.68rem; font-weight: 600; cursor: pointer; }
         .nav-tab.active { color: var(--primary); }
-        .nav-tab .icon { font-size: 1.2rem; }
 
-        /* AI Doubt Modal */
+        /* Floating AI Button & Modal */
+        .floating-ai-btn { position: fixed; bottom: 80px; right: 20px; background: linear-gradient(135deg, #1d61e7, #6366f1); color: white; border: none; padding: 0.8rem 1.2rem; border-radius: 30px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(29, 97, 231, 0.4); z-index: 400; }
+        
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: flex-end; }
         .modal.active { display: flex; }
-        .modal-content { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 24px 24px 0 0; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; max-height: 85vh; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; }
-        .chat-box { min-height: 150px; max-height: 300px; overflow-y: auto; background: var(--bg-color); border-radius: 12px; padding: 1rem; font-size: 0.85rem; }
-        .modal-inputs { display: flex; gap: 8px; align-items: center; }
-        .modal-inputs input { flex: 1; padding: 0.8rem; border-radius: 12px; border: 1px solid var(--border); outline: none; background: var(--card-bg); color: var(--text-main); }
+        .modal-content { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 24px 24px 0 0; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; max-height: 80vh; }
+        .chat-box { min-height: 180px; max-height: 300px; overflow-y: auto; background: var(--bg-color); border-radius: 12px; padding: 1rem; font-size: 0.85rem; line-height: 1.5; }
+        
+        /* Drawer Sidebar */
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; }
+        .overlay.active { display: block; }
+        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: var(--card-bg); padding: 1.5rem; border-right: 1px solid var(--border); transition: 0.3s; z-index: 999; }
+        .sidebar.active { left: 0; }
+        .sidebar-item { padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-weight: 600; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
+    <!-- App Header -->
     <div class="app-header">
         <div class="header-left">
             <span class="menu-icon" onclick="toggleSidebar()">☰</span>
             <div class="brand-logo">
                 <div class="logo-icon">🎓</div>
-                <div class="brand-text">
-                    <h1>StudyCraft</h1>
-                    <p>Learn. Practice. Succeed.</p>
-                </div>
+                <div class="brand-text"><h1>StudyCraft</h1><p>Learn. Practice. Succeed.</p></div>
             </div>
         </div>
-        <div class="notif-bell" onclick="alert('Notifications: No new announcements today!')">
-            🔔<div class="notif-badge"></div>
-        </div>
+        <div onclick="openModal('Notifications', 'No new announcements right now!')" style="cursor:pointer;">🔔</div>
     </div>
 
     <!-- Sidebar Drawer -->
     <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
     <div class="sidebar" id="sidebar">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
-            <h3>StudyCraft Menu</h3>
-            <span style="cursor:pointer; font-size:1.2rem;" onclick="toggleSidebar()">✕</span>
-        </div>
-
-        <div class="sidebar-section">
-            <h5>🎓 Student Panels</h5>
-            <ul class="sidebar-menu">
-                <li class="active">📊 Student Dashboard</li>
-                <li onclick="openAIModal()">🤖 AI Tutor & Doubt Solver</li>
-                <li onclick="alert('Opening Live Classes...')">📖 Video Lectures</li>
-                <li onclick="alert('Opening Notes Library...')">📝 Chapter Notes (PDF)</li>
-                <li onclick="alert('Opening Mock Tests...')">⏱️ Mock Tests & Ranking</li>
-            </ul>
-        </div>
-
-        <div class="sidebar-section">
-            <h5>👨‍🏫 Special Panels</h5>
-            <ul class="sidebar-menu">
-                <li onclick="alert('Teacher Panel: Upload Video/Notes/Marks')">👨‍🏫 Teacher Panel</li>
-                <li onclick="alert('Parent Panel: Attendance & Marks Progress')">👨‍👩‍👧 Parent Panel</li>
-                <li onclick="alert('Community Forum & Chat')">💬 Community & Leaderboard</li>
-            </ul>
-        </div>
-
-        <div class="sidebar-section">
-            <h5>🚀 Premium AI Tools</h5>
-            <ul class="sidebar-menu">
-                <li onclick="openAIModal()">📷 Photo Doubt Solver</li>
-                <li onclick="openAIModal()">📄 PDF Summary Generator</li>
-                <li onclick="alert('Flashcards Ready!')">🃏 Mind Maps & Flashcards</li>
-                <li onclick="toggleDarkMode()">🌓 Toggle Dark / Light Theme</li>
-            </ul>
-        </div>
+        <h3>StudyCraft Options</h3>
+        <br>
+        <div class="sidebar-item" onclick="switchView('home'); toggleSidebar();">🏠 Home Dashboard</div>
+        <div class="sidebar-item" onclick="switchView('courses'); toggleSidebar();">📚 All Courses</div>
+        <div class="sidebar-item" onclick="switchView('tests'); toggleSidebar();">📝 Practice Tests</div>
+        <div class="sidebar-item" onclick="switchView('notes'); toggleSidebar();">📄 Chapter Notes</div>
+        <div class="sidebar-item" onclick="openAIModal(); toggleSidebar();">🤖 AI Doubt Solver</div>
+        <div class="sidebar-item" onclick="toggleDarkMode(); toggleSidebar();">🌓 Switch Dark / Light Theme</div>
     </div>
 
-    <!-- Main Container -->
-    <div class="container" id="mainContainer">
+    <!-- Main Views Container -->
+    <div class="container">
 
-        <!-- Hero Banner -->
-        <div class="hero-banner">
-            <div class="hero-content">
-                <h2>Welcome back, Student! 👋</h2>
-                <p>Let's continue your learning journey today.</p>
-                <button class="btn-continue" onclick="alert('Resuming last lecture...')">Continue Learning ➔</button>
-            </div>
-            <div class="hero-graphics">🎓</div>
-        </div>
-
-        <!-- 5 Grid Icons -->
-        <div class="grid-menu">
-            <div class="grid-item" onclick="switchTab('courses')">
-                <div class="grid-icon-box bg-blue">📘</div>
-                <span>My Courses</span>
-            </div>
-            <div class="grid-item" onclick="switchTab('tests')">
-                <div class="grid-icon-box bg-green">📗</div>
-                <span>Test Series</span>
-            </div>
-            <div class="grid-item" onclick="switchTab('notes')">
-                <div class="grid-icon-box bg-purple">📙</div>
-                <span>Notes</span>
-            </div>
-            <div class="grid-item" onclick="alert('Opening Videos...')">
-                <div class="grid-icon-box bg-orange">🎬</div>
-                <span>Videos</span>
-            </div>
-            <div class="grid-item" onclick="openAIModal()">
-                <div class="grid-icon-box bg-pink">❓</div>
-                <span>Ask Doubt</span>
-            </div>
-        </div>
-
-        <!-- My Progress Section -->
-        <div class="section-header">
-            <div class="section-title">📈 My Progress</div>
-            <a href="#" class="view-all" onclick="alert('Showing Full Report Card')">View All</a>
-        </div>
-        <div class="card">
-            <div class="progress-wrapper">
-                <div class="progress-circle">
-                    <svg viewBox="0 0 80 80">
-                        <circle class="circle-bg" cx="40" cy="40" r="32"/>
-                        <circle class="circle-bar" cx="40" cy="40" r="32"/>
-                    </svg>
-                    <div class="circle-text">
-                        <strong>75%</strong>
-                        <span>Overall Progress</span>
-                    </div>
+        <!-- 1. HOME VIEW -->
+        <div id="homeView" class="view-section active">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>Welcome back, Student! 👋</h2>
+                    <p>Let's continue your learning journey today.</p>
+                    <button class="btn-continue" onclick="switchView('courses')">Continue Learning ➔</button>
                 </div>
-                <div class="progress-info">
-                    <p>Keep it up! You're doing great.</p>
-                    <div class="bar-bg"><div class="bar-fill"></div></div>
-                    <div class="stats-row">
-                        <div class="stat-item">
-                            <h4>12</h4>
-                            <p>Courses</p>
-                        </div>
-                        <div class="stat-item">
-                            <h4>35</h4>
-                            <p>Tests Taken</p>
-                        </div>
-                        <div class="stat-item">
-                            <h4>18</h4>
-                            <p>Notes Created</p>
-                        </div>
-                    </div>
-                </div>
+                <div style="font-size:3rem;">🎓</div>
+            </div>
+
+            <!-- Grid Icons -->
+            <div class="grid-menu">
+                <div class="grid-item" onclick="switchView('courses')"><div class="grid-icon-box bg-blue">📘</div><span>My Courses</span></div>
+                <div class="grid-item" onclick="switchView('tests')"><div class="grid-icon-box bg-green">📗</div><span>Test Series</span></div>
+                <div class="grid-item" onclick="switchView('notes')"><div class="grid-icon-box bg-purple">📙</div><span>Notes</span></div>
+                <div class="grid-item" onclick="openModal('Video Lectures', 'Select a course to start watching HD video lectures.')"><div class="grid-icon-box bg-orange">🎬</div><span>Videos</span></div>
+                <div class="grid-item" onclick="openAIModal()"><div class="grid-icon-box bg-pink">❓</div><span>Ask Doubt</span></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">📈 My Progress <span>75%</span></div>
+                <p style="font-size:0.85rem; color:var(--text-sub);">Overall course completion score.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">⏱️ Continue Learning</div>
+                <p><b>Mathematics – Class 10</b><br><small style="color:gray;">Chapter 5: Arithmetic Progressions</small></p>
+                <br>
+                <button class="btn-action" onclick="openModal('Mathematics - Class 10', 'Opening Lesson 5.2: Sum of First n Terms...')">Resume Lesson</button>
             </div>
         </div>
 
-        <!-- Continue Learning Section -->
-        <div class="section-header">
-            <div class="section-title">⏱️ Continue Learning</div>
-            <a href="#" class="view-all">View All</a>
-        </div>
-        <div class="card">
-            <div class="item-card">
-                <div class="item-left">
-                    <div class="item-icon bg-blue">▶️</div>
-                    <div class="item-details">
-                        <h4>Mathematics – Class 10</h4>
-                        <p>Chapter 5: Arithmetic Progressions</p>
-                        <div class="bar-bg" style="width:120px; margin-top:6px; margin-bottom:0;"><div class="bar-fill" style="width:60%;"></div></div>
-                    </div>
-                </div>
-                <button class="btn-outline" onclick="alert('Resuming Math Chapter 5...')">Resume</button>
+        <!-- 2. COURSES VIEW -->
+        <div id="coursesView" class="view-section">
+            <h3>📚 Available Courses</h3>
+            <div class="card">
+                <div class="card-header">📐 Class 10 Mathematics</div>
+                <p style="font-size:0.85rem; color:gray;">Complete NCERT Syllabus with Video Solutions & Tests.</p>
+                <br><button class="btn-action" onclick="openModal('Maths Course', 'Enrolled successfully!')">Start Learning</button>
+            </div>
+            <div class="card">
+                <div class="card-header">🧪 Science & Technology</div>
+                <p style="font-size:0.85rem; color:gray;">Physics, Chemistry & Biology with 3D Experiments.</p>
+                <br><button class="btn-action" onclick="openModal('Science Course', 'Enrolled successfully!')">Start Learning</button>
+            </div>
+            <div class="card">
+                <div class="card-header">💻 AI & Coding Masterclass</div>
+                <p style="font-size:0.85rem; color:gray;">Learn Python, Web Development & AI Tools.</p>
+                <br><button class="btn-action" onclick="openModal('Coding Course', 'Enrolled successfully!')">Start Learning</button>
             </div>
         </div>
 
-        <!-- Upcoming Tests Section -->
-        <div class="section-header">
-            <div class="section-title">📅 Upcoming Tests</div>
-            <a href="#" class="view-all">View All</a>
+        <!-- 3. TESTS VIEW -->
+        <div id="testsView" class="view-section">
+            <h3>📝 Mock Tests & MCQ Practice</h3>
+            <div class="card">
+                <div class="card-header">🎯 Science Chapter 1 MCQ Test</div>
+                <p style="font-size:0.85rem; color:gray;">15 Questions • 20 Minutes • Rank Live</p>
+                <br><button class="btn-action" onclick="openModal('Start Test', 'Loading MCQ Quiz Timer...')">Start Test</button>
+            </div>
+            <div class="card">
+                <div class="card-header">📐 Maths AP Board Exam Test</div>
+                <p style="font-size:0.85rem; color:gray;">25 Questions • 30 Minutes</p>
+                <br><button class="btn-action" onclick="openModal('Start Test', 'Loading MCQ Quiz Timer...')">Start Test</button>
+            </div>
         </div>
-        <div class="card">
-            <div class="item-card">
-                <div class="item-left">
-                    <div class="item-icon bg-green">📅</div>
-                    <div class="item-details">
-                        <h4>Science – Chapter Test</h4>
-                        <p>25 May 2025 • 10:00 AM</p>
-                    </div>
-                </div>
-                <button class="btn-outline" onclick="alert('Test starting soon!')">Start Test</button>
+
+        <!-- 4. NOTES VIEW -->
+        <div id="notesView" class="view-section">
+            <h3>📄 Chapter-wise PDF Notes</h3>
+            <div class="card">
+                <div class="card-header">📑 Class 10 Maths Revision Formula Sheet</div>
+                <p style="font-size:0.85rem; color:gray;">PDF • 2.4 MB • Complete Chapter Formulas</p>
+                <br><button class="btn-action" onclick="openModal('Download PDF', 'Downloading PDF Notes to device...')">📥 Download PDF</button>
+            </div>
+            <div class="card">
+                <div class="card-header">📑 Science Chemical Reactions Summary</div>
+                <p style="font-size:0.85rem; color:gray;">PDF • 1.8 MB • IMP Questions Included</p>
+                <br><button class="btn-action" onclick="openModal('Download PDF', 'Downloading PDF Notes to device...')">📥 Download PDF</button>
+            </div>
+        </div>
+
+        <!-- 5. PROFILE VIEW -->
+        <div id="profileView" class="view-section">
+            <h3>👤 Student Profile</h3>
+            <div class="card">
+                <h4>Rameshwar Kharade</h4>
+                <p style="font-size:0.85rem; color:gray;">Class 10 Student • Pro Member</p>
+                <hr style="margin:1rem 0; border:0; border-top:1px solid var(--border);">
+                <p>🔥 <b>Daily Study Streak:</b> 5 Days</p>
+                <p>🎖️ <b>Badges Earned:</b> Top Scorer (3)</p>
             </div>
         </div>
 
     </div>
 
-    <!-- Floating AI Assistant Button -->
-    <button class="floating-ai-btn" onclick="openAIModal()">
-        ✨ Ask AI Doubt
-    </button>
+    <!-- Floating AI Button -->
+    <button class="floating-ai-btn" onclick="openAIModal()">✨ Ask AI Doubt</button>
 
-    <!-- AI Doubt & Camera Solver Modal -->
+    <!-- AI Modal -->
     <div class="modal" id="aiModal">
         <div class="modal-content">
-            <div class="modal-header">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
                 <h3>🤖 StudyCraft AI Assistant</h3>
                 <span style="cursor:pointer; font-size:1.2rem;" onclick="closeAIModal()">✕</span>
             </div>
             <div class="chat-box" id="chatBox">
-                Hello! I am your StudyCraft AI Tutor. Ask any doubt, request IMP Questions, or click 📷 to solve photo doubts!
+                Hello! I am your StudyCraft AI Tutor. Type any question or click 📷 to take a photo of your doubt!
             </div>
-            <div class="modal-inputs">
-                <input type="file" id="cameraUpload" accept="image/*" capture="environment" style="display:none;" onchange="handlePhoto(event)">
-                <button style="background:#eff6ff; border:1px solid #cbd5e1; padding:0.8rem; border-radius:12px; cursor:pointer;" onclick="document.getElementById('cameraUpload').click()">📷</button>
-                <input type="text" id="aiInput" placeholder="Type your study question here...">
-                <button class="btn-continue" style="border-radius:12px;" onclick="sendAIQuery()">Send</button>
+            <div style="display:flex; gap:8px;">
+                <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none;" onchange="handleImage(event)">
+                <button style="padding:0.8rem; border-radius:12px; cursor:pointer;" onclick="document.getElementById('camInput').click()">📷</button>
+                <input type="text" id="aiQuery" style="flex:1; padding:0.8rem; border-radius:12px; border:1px solid var(--border);" placeholder="Ask question...">
+                <button class="btn-action" onclick="askAI()">Send</button>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- General Info Modal -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content" style="border-radius:20px; padding:1.5rem;">
+            <h3 id="infoTitle">Title</h3>
+            <p id="infoBody" style="font-size:0.9rem; color:var(--text-sub);">Body text...</p>
+            <br>
+            <button class="btn-action" onclick="closeInfoModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Bottom Nav Tabs -->
     <div class="bottom-nav">
-        <div class="nav-tab active" onclick="switchTab('home')">
-            <span class="icon">🏠</span>
-            <span>Home</span>
-        </div>
-        <div class="nav-tab" onclick="switchTab('courses')">
-            <span class="icon">📚</span>
-            <span>Courses</span>
-        </div>
-        <div class="nav-tab" onclick="switchTab('tests')">
-            <span class="icon">📝</span>
-            <span>Test Series</span>
-        </div>
-        <div class="nav-tab" onclick="switchTab('notes')">
-            <span class="icon">📄</span>
-            <span>Notes</span>
-        </div>
-        <div class="nav-tab" onclick="switchTab('profile')">
-            <span class="icon">👤</span>
-            <span>Profile</span>
-        </div>
+        <div class="nav-tab active" id="tab-home" onclick="switchView('home')"><span>🏠</span><span>Home</span></div>
+        <div class="nav-tab" id="tab-courses" onclick="switchView('courses')"><span>📚</span><span>Courses</span></div>
+        <div class="nav-tab" id="tab-tests" onclick="switchView('tests')"><span>📝</span><span>Tests</span></div>
+        <div class="nav-tab" id="tab-notes" onclick="switchView('notes')"><span>📄</span><span>Notes</span></div>
+        <div class="nav-tab" id="tab-profile" onclick="switchView('profile')"><span>👤</span><span>Profile</span></div>
     </div>
 
     <script>
+        function switchView(viewName) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(viewName + 'View').classList.add('active');
+            const tab = document.getElementById('tab-' + viewName);
+            if(tab) tab.classList.add('active');
+
+            window.scrollTo(0,0);
+        }
+
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.getElementById('overlay').classList.toggle('active');
@@ -357,7 +252,6 @@
 
         function toggleDarkMode() {
             document.body.classList.toggle('dark-mode');
-            toggleSidebar();
         }
 
         function openAIModal() {
@@ -368,109 +262,36 @@
             document.getElementById('aiModal').classList.remove('active');
         }
 
-        function handlePhoto(e) {
-            const file = e.target.files[0
+        function handleImage(e) {
+            const file = e.target.files[0];
+            if(file) {
+                document.getElementById('chatBox').innerHTML += `<br><br>📷 <b>Photo Selected:</b> ${file.name}<br>⚡ <i>Analyzing doubt from image...</i>`;
+            }
+        }
 
+        function askAI() {
+            const input = document.getElementById('aiQuery');
+            const box = document.getElementById('chatBox');
+            if(!input.value.trim()) return;
 
-git add . && git commit -m "Update app with exact image mockup UI and full feature suite" && git push -u origin main --force
+            box.innerHTML += `<br><br><b>You:</b> ${input.value}`;
+            const val = input.value;
+            input.value = "";
 
-cat << 'EOF' > public/index.html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyCraft - Learn. Practice. Succeed.</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root { --primary: #1d61e7; --bg-color: #f3f5f9; --card-bg: #ffffff; --text-main: #0f172a; --text-sub: #64748b; --border: #e2e8f0; }
-        body.dark-mode { --bg-color: #080d1a; --card-bg: #121a2b; --text-main: #f8fafc; --text-sub: #94a3b8; --border: rgba(255, 255, 255, 0.08); }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: var(--bg-color); color: var(--text-main); min-height: 100vh; padding-bottom: 90px; }
-        .app-header { background: var(--card-bg); padding: 0.8rem 1.2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-        .header-left { display: flex; align-items: center; gap: 12px; }
-        .menu-icon { font-size: 1.4rem; cursor: pointer; color: var(--text-main); }
-        .brand-logo { display: flex; align-items: center; gap: 8px; }
-        .logo-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
-        .brand-text h1 { font-size: 1.1rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
-        .brand-text p { font-size: 0.65rem; color: var(--text-sub); font-weight: 500; }
-        .container { max-width: 600px; margin: 0 auto; padding: 1rem; display: flex; flex-direction: column; gap: 1.2rem; }
-        .hero-banner { background: linear-gradient(135deg, #0d2a5c, #1a4fba); border-radius: 20px; padding: 1.5rem; color: white; display: flex; justify-content: space-between; align-items: center; }
-        .hero-content h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
-        .hero-content p { font-size: 0.8rem; opacity: 0.85; margin-bottom: 1.2rem; }
-        .btn-continue { background: #1d61e7; color: white; border: none; padding: 0.65rem 1.1rem; border-radius: 12px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
-        .grid-menu { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; text-align: center; }
-        .grid-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 0.8rem 0.2rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .grid-icon-box { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
-        .grid-item span { font-size: 0.7rem; font-weight: 600; color: var(--text-main); }
-        .bg-blue { background: #eff6ff; color: #2563eb; } .bg-green { background: #f0fdf4; color: #16a34a; } .bg-purple { background: #faf5ff; color: #9333ea; } .bg-orange { background: #fff7ed; color: #ea580c; } .bg-pink { background: #fdf2f8; color: #db2777; }
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem; }
-        .section-header { display: flex; justify-content: space-between; align-items: center; }
-        .section-title { font-size: 0.95rem; font-weight: 700; }
-        .progress-wrapper { display: flex; align-items: center; gap: 1.2rem; }
-        .progress-circle { width: 80px; height: 80px; border-radius: 50%; border: 6px solid #e2e8f0; border-top: 6px solid var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; }
-        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; }
-        .overlay.active { display: block; }
-        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: var(--card-bg); padding: 1.5rem; border-right: 1px solid var(--border); transition: 0.3s; z-index: 999; }
-        .sidebar.active { left: 0; }
-        .floating-ai-btn { position: fixed; bottom: 80px; right: 20px; background: linear-gradient(135deg, #1d61e7, #6366f1); color: white; border: none; padding: 0.8rem 1.2rem; border-radius: 30px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(29, 97, 231, 0.4); }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 0.6rem 0; z-index: 500; }
-        .nav-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text-sub); font-size: 0.68rem; font-weight: 600; cursor: pointer; }
-        .nav-tab.active { color: var(--primary); }
-    </style>
-</head>
-<body>
-    <div class="app-header">
-        <div class="header-left">
-            <span class="menu-icon" onclick="toggleSidebar()">☰</span>
-            <div class="brand-logo">
-                <div class="logo-icon">🎓</div>
-                <div class="brand-text"><h1>StudyCraft</h1><p>Learn. Practice. Succeed.</p></div>
-            </div>
-        </div>
-        <div>🔔</div>
-    </div>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-    <div class="sidebar" id="sidebar">
-        <h3>StudyCraft Menu</h3>
-        <p style="margin-top:1rem; cursor:pointer;" onclick="toggleSidebar()">✕ Close Menu</p>
-    </div>
-    <div class="container">
-        <div class="hero-banner">
-            <div class="hero-content">
-                <h2>Welcome back, Student! 👋</h2>
-                <p>Let's continue your learning journey today.</p>
-                <button class="btn-continue">Continue Learning ➔</button>
-            </div>
-            <div style="font-size:3rem;">🎓</div>
-        </div>
-        <div class="grid-menu">
-            <div class="grid-item"><div class="grid-icon-box bg-blue">📘</div><span>My Courses</span></div>
-            <div class="grid-item"><div class="grid-icon-box bg-green">📗</div><span>Test Series</span></div>
-            <div class="grid-item"><div class="grid-icon-box bg-purple">📙</div><span>Notes</span></div>
-            <div class="grid-item"><div class="grid-icon-box bg-orange">🎬</div><span>Videos</span></div>
-            <div class="grid-item"><div class="grid-icon-box bg-pink">❓</div><span>Ask Doubt</span></div>
-        </div>
-        <div class="section-header"><div class="section-title">📈 My Progress</div></div>
-        <div class="card">
-            <div class="progress-wrapper">
-                <div class="progress-circle">75%</div>
-                <div><h4>Keep it up!</h4><p style="font-size:0.8rem; color:gray;">12 Courses • 35 Tests Taken</p></div>
-            </div>
-        </div>
-    </div>
-    <button class="floating-ai-btn" onclick="alert('AI Doubt Solver Active!')">✨ Ask AI Doubt</button>
-    <div class="bottom-nav">
-        <div class="nav-tab active"><span>🏠</span><span>Home</span></div>
-        <div class="nav-tab"><span>📚</span><span>Courses</span></div>
-        <div class="nav-tab"><span>📝</span><span>Tests</span></div>
-        <div class="nav-tab"><span>📄</span><span>Notes</span></div>
-        <div class="nav-tab"><span>👤</span><span>Profile</span></div>
-    </div>
-    <script>
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('active');
-            document.getElementById('overlay').classList.toggle('active');
+            setTimeout(() => {
+                box.innerHTML += `<br><br><b>🤖 StudyCraft AI:</b> Solution generated for <i>"${val}"</i>.`;
+                box.scrollTop = box.scrollHeight;
+            }, 400);
+        }
+
+        function openModal(title, body) {
+            document.getElementById('infoTitle').innerText = title;
+            document.getElementById('infoBody').innerText = body;
+            document.getElementById('infoModal').classList.add('active');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('active');
         }
     </script>
 </body>
