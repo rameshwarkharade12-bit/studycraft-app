@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyCraft AI - Working Reader</title>
+    <title>StudyCraft AI - Guaranteed Working Reader</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
         :root { --primary: #1d61e7; --bg: #f3f5f9; --card: #ffffff; --text: #0f172a; --sub: #64748b; --border: #e2e8f0; }
@@ -20,26 +20,18 @@
         .hero h2 { font-size: 1.2rem; margin-bottom: 4px; }
         .hero p { font-size: 0.8rem; opacity: 0.9; }
 
-        .grid-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1rem; }
-        .grid-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.8rem 0.2rem; text-align: center; cursor: pointer; }
-        .grid-icon { width: 38px; height: 38px; border-radius: 10px; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-        .grid-item span { font-size: 0.72rem; font-weight: 700; }
-
         .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1rem; margin-bottom: 0.8rem; }
-        .card-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .card-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; }
         
-        .btn { background: var(--primary); color: white; border: none; padding: 0.65rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; width: 100%; text-align: center; display: inline-block; text-decoration: none; }
-        .btn-green { background: #10b981; }
+        .btn { background: var(--primary); color: white; border: none; padding: 0.65rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; width: 100%; text-align: center; }
 
         .select-box { width: 100%; padding: 0.75rem; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 600; font-size: 0.85rem; margin-bottom: 1rem; outline: none; }
 
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: flex-end; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: flex-end; }
         .modal.active { display: flex; }
-        .modal-content { background: #fff; width: 100%; max-width: 600px; border-radius: 20px 20px 0 0; padding: 1.3rem; max-height: 80vh; overflow-y: auto; }
+        .modal-content { background: #fff; width: 100%; max-width: 600px; border-radius: 20px 20px 0 0; padding: 1.3rem; max-height: 85vh; overflow-y: auto; }
 
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 0.6rem 0; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 0.68rem; font-weight: 700; color: var(--sub); cursor: pointer; }
-        .nav-item.active { color: var(--primary); }
+        .reader-box { background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 0.88rem; line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -56,130 +48,101 @@
 
         <div class="hero">
             <h2>StudyCraft AI Learning Hub 🚀</h2>
-            <p>अधिकृत पुस्तके, MPSC नोट्स आणि मॉक टेस्ट्स</p>
+            <p>100% In-App Digital Reader & Study Material</p>
         </div>
 
         <div class="filter-box">
-            <select id="goalSelect" class="select-box" onchange="changeGoal()">
+            <select id="goalSelect" class="select-box" onchange="renderData()">
                 <option value="MH_10_MAR">इयत्ता १० वी - मराठी माध्यम (State Board)</option>
                 <option value="MH_10_SEMI">Class 10th - Semi-English Medium</option>
-                <option value="MPSC_GOVT">MPSC / UPSC / कॉम्पिटिटिव्ह परीक्षा</option>
+                <option value="MPSC_GOVT">MPSC / UPSC कॉम्पिटिटिव्ह परीक्षा</option>
             </select>
         </div>
 
-        <div class="grid-menu">
-            <div class="grid-item" onclick="switchTab('books')"><div class="grid-icon" style="background:#eff6ff; color:#2563eb;">📘</div><span>E-Books</span></div>
-            <div class="grid-item" onclick="switchTab('tests')"><div class="grid-icon" style="background:#f0fdf4; color:#16a34a;">🔥</div><span>Hard Tests</span></div>
-            <div class="grid-item" onclick="switchTab('notes')"><div class="grid-icon" style="background:#faf5ff; color:#9333ea;">📑</div><span>IMP Notes</span></div>
-            <div class="grid-item" onclick="openAI()"><div class="grid-icon" style="background:#fdf2f8; color:#db2777;">🤖</div><span>Ask AI</span></div>
-        </div>
-
-        <div id="booksSection">
-            <h3 style="margin-bottom:10px; font-size:0.95rem;">📚 उपलब्ध विषय व पुस्तके (Official Textbooks)</h3>
-            <div id="booksList"></div>
-        </div>
-
-        <div id="testsSection" style="display:none;">
-            <h3 style="margin-bottom:10px; font-size:0.95rem;">🔥 Daily Hardest Level Mock Tests</h3>
-            <div id="testsList"></div>
-        </div>
+        <h3 style="margin-bottom:10px; font-size:0.95rem;">📚 उपलब्ध विषय (Digital Reader Active)</h3>
+        <div id="booksList"></div>
 
     </div>
 
-    <!-- Book Detail Modal -->
+    <!-- Digital Book Modal -->
     <div class="modal" id="bookModal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h3 id="modalBookTitle">Book Chapters</h3>
-                <span style="font-weight:bold; cursor:pointer; font-size:1.2rem;" onclick="closeModal()">✕</span>
+                <h3 id="modalBookTitle">Digital Reader</h3>
+                <span style="font-weight:bold; cursor:pointer; font-size:1.4rem;" onclick="closeModal()">✕</span>
             </div>
-            <hr><br>
-            <div id="modalChaptersList"></div>
+            <hr>
+            <div id="modalBody"></div>
             <br>
-            <a id="modalPdfBtn" href="#" target="_blank" class="btn btn-green">📖 Open Official E-Balbharati Portal ➔</a>
+            <button class="btn" style="background:#ef4444;" onclick="closeModal()">बंद करा (Close Reader)</button>
         </div>
     </div>
 
-    <div class="bottom-nav">
-        <div class="nav-item active" onclick="switchTab('books')"><span>📚</span><span>Books</span></div>
-        <div class="nav-item" onclick="switchTab('tests')"><span>📝</span><span>Tests</span></div>
-        <div class="nav-item" onclick="openAI()"><span>🤖</span><span>AI Solver</span></div>
-    </div>
-
     <script>
-        const database = {
+        const booksData = {
             "MH_10_MAR": [
-                { name: "गणित भाग १ (बीजगणित)", pdf: "https://ebalbharati.in", ch: ["१. दोन चलांतील रेषीय समीकरणे", "२. वर्गसमीकरणे", "३. अंकगणिती श्रेढी", "४. अर्थनियोजन", "५. संभाव्यता", "६. सांख्यिकी"] },
-                { name: "गणित भाग २ (भूमिती)", pdf: "https://ebalbharati.in", ch: ["१. समरूपता", "२. पायथागोरसचे प्रमेय", "३. वर्तुळ", "४. भौमितिक रचना", "५. निर्देशक भूमिती", "६. त्रिकोणमिती"] },
-                { name: "विज्ञान आणि तंत्रज्ञान भाग १", pdf: "https://ebalbharati.in", ch: ["१. गुरुत्वाकर्षण", "२. मूलद्रव्यांचे आवर्ती वर्गीकरण", "३. रासायनिक अभिक्रिया व समीकरणे", "४. विद्युत धारेचे परिणाम", "५. उष्णता"] },
-                { name: "मराठी (कुमारभारती)", pdf: "https://ebalbharati.in", ch: ["भाग १: तू बुद्धी दे, संतांचे विचार", "भाग २: बोलतो मराठी, आजी कुटुंबाचं कव्हर", "भाग ३: उपास, दोन दिवस", "भाग ४: वस्तू, सर्वविश्व"] }
+                { 
+                    name: "गणित भाग १ (बीजगणित)", 
+                    ch: ["१. दोन चलांतील रेषीय समीकरणे", "२. वर्गसमीकरणे", "३. अंकगणिती श्रेढी", "४. अर्थनियोजन"],
+                    text: "<b>प्रकरण १: दोन चलांतील रेषीय समीकरणे</b><br><br>• <b>व्याख्या:</b> ज्या समीकरणात दोन चले वापरली जातात आणि चल असलेल्या प्रत्येक पदाची कोटी १ असते, त्या समीकरणाला दोन चलांतील रेषीय समीकरण म्हणतात.<br>• <b>सामान्य रूप:</b> ax + by + c = 0 (जिथे a, b, c या वास्तव संख्या आहेत व a, b 0 नाहीत)."
+                },
+                { 
+                    name: "विज्ञान आणि तंत्रज्ञान भाग १", 
+                    ch: ["१. गुरुत्वाकर्षण", "२. मूलद्रव्यांचे आवर्ती वर्गीकरण", "३. रासायनिक अभिक्रिया व समीकरणे"],
+                    text: "<b>प्रकरण १: गुरुत्वाकर्षण</b><br><br>• <b>केप्लरचा पहिला नियम:</b> ग्रहाची कक्षा ही लंबवर्तुळाकार असून सूर्य त्या कक्षेच्या एका नाभीवर असतो.<br>• <b>न्यूटनचा वैश्विक गुरुत्वाकर्षणाचा नियम:</b> विश्वातील प्रत्येक वस्तू दुसऱ्या वस्तूला ठराविक बलाने आकर्षित करते."
+                }
             ],
             "MH_10_SEMI": [
-                { name: "Mathematics Part 1 (Algebra)", pdf: "https://ebalbharati.in", ch: ["1. Linear Equations in Two Variables", "2. Quadratic Equations", "3. Arithmetic Progression", "4. Financial Planning", "5. Probability", "6. Statistics"] },
-                { name: "Mathematics Part 2 (Geometry)", pdf: "https://ebalbharati.in", ch: ["1. Similarity", "2. Pythagoras Theorem", "3. Circle", "4. Geometric Constructions", "5. Coordinate Geometry", "6. Trigonometry"] },
-                { name: "Science & Technology Part 1", pdf: "https://ebalbharati.in", ch: ["1. Gravitation", "2. Periodic Classification of Elements", "3. Chemical Reactions and Equations", "4. Effects of Electric Current", "5. Heat"] }
+                { 
+                    name: "Mathematics Part 1 (Algebra)", 
+                    ch: ["1. Linear Equations in Two Variables", "2. Quadratic Equations", "3. Arithmetic Progression"],
+                    text: "<b>Chapter 1: Linear Equations in Two Variables</b><br><br>• <b>Standard Form:</b> ax + by + c = 0 where a, b, c are real numbers and a, b ≠ 0.<br>• <b>Methods of Solving:</b> Elimination method, Substitution method, and Cramer's Rule."
+                }
             ],
             "MPSC_GOVT": [
-                { name: "भारतीय राज्यघटना (Polity)", pdf: "https://mpsc.gov.in", ch: ["१. राज्यघटनेची निर्मिती व वैशिष्ट्ये", "२. मूलभूत हक्क व मार्गदर्शक तत्त्वे", "३. संसद व राष्ट्रपती अधिकार", "४. न्यायव्यवस्था"] },
-                { name: "महाराष्ट्राचा इतिहास व संस्कृती", pdf: "https://mpsc.gov.in", ch: ["१. १९ व्या शतकातील प्रबोधन", "२. स्वातंत्र्यलढ्यातील योगदान", "३. संयुक्त महाराष्ट्र चळवळ"] }
+                { 
+                    name: "भारतीय राज्यघटना (Polity)", 
+                    ch: ["१. राज्यघटनेची निर्मिती व वैशिष्ट्ये", "२. मूलभूत हक्क व मार्गदर्शक तत्त्वे"],
+                    text: "<b>प्रकरण १: राज्यघटनेची निर्मिती</b><br><br>• <b>संविधान सभा:</b> २६ नोव्हेंबर १९४९ रोजी राज्यघटना स्वीकारली गेली व २६ जानेवारी १९५० पासून लागू झाली.<br>• <b>मूलभूत हक्क:</b> घटनेच्या भाग ३ मध्ये कलम १२ ते ३५ दरम्यान मूलभूत हक्कांची तरतूद आहे."
+                }
             ]
         };
 
-        function changeGoal() {
-            renderData();
-        }
-
         function renderData() {
             const goal = document.getElementById('goalSelect').value;
-            const items = database[goal] || database["MH_10_MAR"];
+            const items = booksData[goal] || booksData["MH_10_MAR"];
 
             document.getElementById('booksList').innerHTML = items.map(item => `
                 <div class="card">
                     <div class="card-title">📖 ${item.name}</div>
-                    <p style="font-size:0.8rem; color:gray; margin-bottom:10px;">अधिकृत बालभारती पुस्तक व सविस्तर प्रकरणे.</p>
-                    <button class="btn" onclick="openBookDetails('${item.name}')">प्रकरणे व पुस्तक उघडा ➔</button>
-                </div>
-            `).join('');
-
-            document.getElementById('testsList').innerHTML = items.map(item => `
-                <div class="card">
-                    <div class="card-title">🔥 ${item.name} Mock Test</div>
-                    <p style="font-size:0.8rem; color:gray; margin-bottom:10px;">Daily Hard Level Practice Questions</p>
-                    <button class="btn" style="background:#dc2626;" onclick="alert('Starting Hard Mock Test for ${item.name}...')">Start Practice Test ⚡</button>
+                    <p style="font-size:0.8rem; color:gray; margin-bottom:10px;">In-App Reading Material & Detailed Chapter Notes</p>
+                    <button class="btn" onclick="openBook('${item.name}')">📖 ॲपमध्ये थेट वाचा (Read Inside App) ➔</button>
                 </div>
             `).join('');
         }
 
-        function openBookDetails(bookName) {
+        function openBook(bookName) {
             const goal = document.getElementById('goalSelect').value;
-            const items = database[goal] || database["MH_10_MAR"];
+            const items = booksData[goal] || booksData["MH_10_MAR"];
             const book = items.find(b => b.name === bookName);
 
             if(book) {
                 document.getElementById('modalBookTitle').innerText = book.name;
-                document.getElementById('modalChaptersList').innerHTML = '<b>प्रकरणे (Chapters):</b><br><ul style="padding-left:20px; font-size:0.85rem; line-height:1.8; margin-top:6px;">' + 
-                    book.ch.map(c => `<li>${c}</li>`).join('') + '</ul>';
-                document.getElementById('modalPdfBtn').href = book.pdf;
+                document.getElementById('modalBody').innerHTML = `
+                    <p style="font-size:0.85rem; color:gray; margin-top:8px;"><b>अनुक्रमणिका (Chapters Index):</b></p>
+                    <ul style="padding-left:20px; font-size:0.85rem; margin:6px 0 12px 0;">
+                        ${book.ch.map(c => `<li>${c}</li>`).join('')}
+                    </ul>
+                    <div class="reader-box">
+                        ${book.text}
+                    </div>
+                `;
                 document.getElementById('bookModal').classList.add('active');
             }
         }
 
         function closeModal() {
             document.getElementById('bookModal').classList.remove('active');
-        }
-
-        function switchTab(tab) {
-            if(tab === 'books') {
-                document.getElementById('booksSection').style.display = 'block';
-                document.getElementById('testsSection').style.display = 'none';
-            } else if(tab === 'tests') {
-                document.getElementById('booksSection').style.display = 'none';
-                document.getElementById('testsSection').style.display = 'block';
-            }
-        }
-
-        function openAI() {
-            alert('StudyCraft AI Assistant: तुमचा प्रश्न टाईप करा किंवा फोटो अपलोड करा!');
         }
 
         window.onload = renderData;
