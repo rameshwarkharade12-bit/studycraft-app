@@ -5,23 +5,32 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Mock User Database for Authentication
-const VALID_EMAIL = "user@studycraft.com";
-const VALID_PASS = "123456";
+// In-Memory User Database
+const users = {};
 
-// Login Verification Route
+// Dynamic Login / Signup Route
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
     
     if (!email || !password) {
         return res.status(400).json({ success: false, message: "ई-मेल आणि पासवर्ड आवश्यक आहे!" });
     }
-    
-    // Check validation
-    if (email === VALID_EMAIL && password === VALID_PASS) {
-        return res.json({ success: true, message: "लॉगिन यशस्वी झाले!", user: email.split('@')[0] });
+
+    if (password.length < 4) {
+        return res.status(400).json({ success: false, message: "पासवर्ड किमान ४ अक्षरांचा असावा!" });
+    }
+
+    // Check if user exists
+    if (users[email]) {
+        if (users[email] === password) {
+            return res.json({ success: true, message: "लॉगिन यशस्वी!", user: email.split('@')[0] });
+        } else {
+            return res.status(401).json({ success: false, message: "चुकीचा पासवर्ड!" });
+        }
     } else {
-        return res.status(401).json({ success: false, message: "चुकीचा ई-मेल किंवा पासवर्ड! (Demo Login: user@studycraft.com / 123456)" });
+        // Register new user automatically
+        users[email] = password;
+        return res.json({ success: true, message: "नवीन अकाऊंट तयार करून लॉगिन झाले!", user: email.split('@')[0] });
     }
 });
 

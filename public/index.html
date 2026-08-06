@@ -19,11 +19,8 @@
         .btn-primary { width: 100%; background: linear-gradient(135deg, #0284c7, #6366f1); color: white; border: none; padding: 0.9rem; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 20px rgba(2, 132, 199, 0.4); margin-top: 0.5rem; }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(2, 132, 199, 0.6); }
 
-        .demo-credentials { background: rgba(56, 189, 248, 0.08); border: 1px dashed rgba(56, 189, 248, 0.3); padding: 10px; border-radius: 10px; font-size: 0.8rem; color: #38bdf8; margin-top: 1rem; text-align: left; }
-
         .navbar { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
         .logo { font-weight: 700; font-size: 1.3rem; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .nav-actions { display: flex; gap: 10px; align-items: center; }
         .user-badge { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
         
         .main-content { flex: 1; max-width: 850px; width: 100%; margin: 0 auto; padding: 2rem 1.2rem; display: flex; flex-direction: column; gap: 1.5rem; }
@@ -40,18 +37,12 @@
 
     <div class="auth-container" id="authScreen">
         <div class="auth-card">
-            <h2>StudyCraft AI Login</h2>
-            <p>Secure Backend Authentication System</p>
-            <input type="email" id="userEmail" class="input-field" placeholder="Email Address">
-            <input type="password" id="userPass" class="input-field" placeholder="Password">
-            <button class="btn-primary" onclick="loginUser()">Login Account</button>
+            <h2>StudyCraft AI</h2>
+            <p>Enter your Email & Password to Login / Signup</p>
+            <input type="email" id="userEmail" class="input-field" placeholder="Enter Email Address">
+            <input type="password" id="userPass" class="input-field" placeholder="Enter Password">
+            <button class="btn-primary" onclick="loginUser()">Continue to Workspace ➔</button>
             <div class="error-msg" id="errorMsg"></div>
-            
-            <div class="demo-credentials">
-                🔑 <b>Demo Login Details:</b><br>
-                Email: <code>user@studycraft.com</code><br>
-                Password: <code>123456</code>
-            </div>
         </div>
     </div>
 
@@ -65,7 +56,7 @@
     <div class="main-content">
         <div class="hero-title">
             <h1>Next-Gen AI Workspace</h1>
-            <p>Authenticated Student Portal</p>
+            <p>Logged In Student Portal</p>
         </div>
 
         <div class="ai-card">
