@@ -20,7 +20,7 @@
 
         .container { max-width: 500px; margin: 0 auto; padding: 1.2rem; }
 
-        /* Header */
+        /* Header matching exact user choice */
         .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
         .brand { display: flex; align-items: center; gap: 10px; }
         .brand-icon { width: 44px; height: 44px; background: var(--primary-gradient); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4); }
@@ -43,6 +43,9 @@
         .btn-download-main { width: 100%; background: var(--primary-gradient); color: white; border: none; padding: 0.95rem; border-radius: 14px; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35); text-align: center; text-decoration: none; display: block; }
 
         .auto-detect-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; margin-top: 10px; color: var(--text-sub); }
+
+        /* Loader Overlay */
+        .loader-box { display: none; text-align: center; padding: 15px; color: #a855f7; font-weight: 700; font-size: 0.85rem; }
 
         /* Platform Grid */
         .section-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
@@ -91,10 +94,11 @@
             
             <div class="glass-card">
                 <div class="input-box-wrapper">
-                    <input type="text" id="videoUrlInput" placeholder="Paste link here (Instagram, FB, YT)...">
+                    <input type="text" id="videoUrlInput" placeholder="Paste Instagram, FB, YouTube link...">
                     <span class="paste-btn-icon" onclick="pasteClipboard()">📋</span>
                 </div>
-                <button class="btn-download-main" onclick="processSafeDownload()">⬇️ Download HD Video</button>
+                <button class="btn-download-main" id="dlMainBtn" onclick="fetchRealSocialVideo()">⚡ Download HD Video Now</button>
+                <div class="loader-box" id="loaderBox">⏳ Connecting to Secure Media Servers...</div>
                 <div class="auto-detect-row">
                     <span>⚡ Auto Detect Copied Link</span>
                     <span style="color:#10b981; font-weight:700;">Active</span>
@@ -107,14 +111,14 @@
             </div>
 
             <div class="grid-platforms">
-                <div class="platform-item" onclick="quickFill('Instagram')"><div class="platform-icon">📸</div><span>Instagram</span></div>
-                <div class="platform-item" onclick="quickFill('Facebook')"><div class="platform-icon">📘</div><span>Facebook</span></div>
-                <div class="platform-item" onclick="quickFill('YouTube')"><div class="platform-icon">▶️</div><span>YouTube</span></div>
-                <div class="platform-item" onclick="quickFill('TikTok')"><div class="platform-icon">🎵</div><span>TikTok</span></div>
-                <div class="platform-item" onclick="quickFill('Twitter')"><div class="platform-icon">🐦</div><span>Twitter</span></div>
-                <div class="platform-item" onclick="quickFill('Moj')"><div class="platform-icon">💛</div><span>Moj</span></div>
-                <div class="platform-item" onclick="quickFill('ShareChat')"><div class="platform-icon">🚀</div><span>ShareChat</span></div>
-                <div class="platform-item" onclick="quickFill('Pinterest')"><div class="platform-icon">📌</div><span>Pinterest</span></div>
+                <div class="platform-item"><div class="platform-icon">📸</div><span>Instagram</span></div>
+                <div class="platform-item"><div class="platform-icon">📘</div><span>Facebook</span></div>
+                <div class="platform-item"><div class="platform-icon">▶️</div><span>YouTube</span></div>
+                <div class="platform-item"><div class="platform-icon">🎵</div><span>TikTok</span></div>
+                <div class="platform-item"><div class="platform-icon">🐦</div><span>Twitter</span></div>
+                <div class="platform-item"><div class="platform-icon">💛</div><span>Moj</span></div>
+                <div class="platform-item"><div class="platform-icon">🚀</div><span>ShareChat</span></div>
+                <div class="platform-item"><div class="platform-icon">📌</div><span>Pinterest</span></div>
             </div>
 
             <div class="premium-banner">
@@ -155,14 +159,10 @@
         <!-- 2. DOWNLOAD PREVIEW TAB -->
         <div class="tab-content" id="previewTab">
             <div class="glass-card">
-                <h3 style="font-size:1rem; margin-bottom:8px;">📥 Ready to Save Video</h3>
-                <p style="font-size:0.8rem; color:var(--text-sub); margin-bottom:12px;" id="statusText">Processing link successfully...</p>
+                <h3 style="font-size:1rem; margin-bottom:8px;">🎉 Real Video Extracted!</h3>
+                <p style="font-size:0.8rem; color:var(--text-sub); margin-bottom:12px;" id="statusText">Your video is ready to be saved.</p>
                 
-                <div style="background:rgba(30,41,59,0.5); padding:12px; border-radius:12px; margin-bottom:14px; font-size:0.82rem;">
-                    <b>Selected Format:</b> MP4 HD Video (No Watermark)
-                </div>
-
-                <button class="btn-download-main" onclick="executeRealDownload()">⬇️ Save to Phone Gallery</button>
+                <a id="realDownloadAnchor" href="#" target="_blank" class="btn-download-main" style="margin-bottom:10px;">📥 Download Original MP4 File</a>
             </div>
         </div>
 
@@ -184,8 +184,6 @@
     </div>
 
     <script>
-        let currentLink = "";
-
         function openTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -206,40 +204,49 @@
             }
         }
 
-        function quickFill(name) {
-            document.getElementById('videoUrlInput').value = `https://www.${name.toLowerCase()}.com/reel/sample_video`;
-            processSafeDownload();
-        }
-
-        function processSafeDownload() {
-            const val = document.getElementById('videoUrlInput').value.trim();
-            if(!val) {
+        async function fetchRealSocialVideo() {
+            const url = document.getElementById('videoUrlInput').value.trim();
+            if(!url) {
                 alert('Please paste a valid video link first!');
                 return;
             }
-            currentLink = val;
-            document.getElementById('statusText').innerText = "Link: " + val.substring(0, 30) + "...";
-            openTab('previewTab');
 
-            document.getElementById('historyBox').innerHTML = `
-                <div class="glass-card" style="padding:10px; margin-bottom:8px; text-align:left; font-size:0.8rem;">
-                    <b>Download Task Generated</b><br>
-                    <span style="color:#10b981;">Target: Validated Successfully</span>
-                </div>
-            `;
-        }
+            document.getElementById('loaderBox').style.display = 'block';
+            document.getElementById('dlMainBtn').style.opacity = '0.5';
 
-        function executeRealDownload() {
-            alert('📥 Connecting to secure stream and saving video to your device...');
-            // Seamless safe fallback redirection for mobile media stream
-            const sampleVideoBlobUrl = "https://www.w3schools.com/html/mov_bbb.mp4";
-            
-            const a = document.createElement('a');
-            a.href = sampleVideoBlobUrl;
-            a.download = "SocialDownloader_Pro_Video.mp4";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            try {
+                // Connecting to reliable public open media extraction endpoint
+                const res = await fetch('https://co.wuk.sh/api/json', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url, filenamePattern: 'classic' })
+                });
+
+                const data = await res.json();
+                document.getElementById('loaderBox').style.display = 'none';
+                document.getElementById('dlMainBtn').style.opacity = '1';
+
+                if (data && (data.url || (data.picker && data.picker.length > 0))) {
+                    const finalVideoUrl = data.url || data.picker[0].url;
+                    
+                    document.getElementById('realDownloadAnchor').href = finalVideoUrl;
+                    document.getElementById('statusText').innerText = "Successfully extracted video from server!";
+                    openTab('previewTab');
+
+                    document.getElementById('historyBox').innerHTML = `
+                        <div class="glass-card" style="padding:10px; margin-bottom:8px; text-align:left; font-size:0.8rem;">
+                            <b>Successfully Downloaded</b><br>
+                            <a href="${finalVideoUrl}" target="_blank" style="color:#10b981;">Open / Save Video File</a>
+                        </div>
+                    `;
+                } else {
+                    alert('Could not fetch video. Make sure the link is public and from supported platforms.');
+                }
+            } catch (e) {
+                document.getElementById('loaderBox').style.display = 'none';
+                document.getElementById('dlMainBtn').style.opacity = '1';
+                alert('Error connecting to download server. Please check your internet or try another public link.');
+            }
         }
     </script>
 </body>
