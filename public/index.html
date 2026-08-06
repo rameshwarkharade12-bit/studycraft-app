@@ -3,109 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyCraft AI - Real E-Books</title>
+    <title>StudyCraft AI - Super App</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #1d61e7; --bg: #f1f5f9; --card: #ffffff; }
+        :root { --primary: #1d61e7; --bg: #f3f5f9; --card: #ffffff; --text: #0f172a; --sub: #64748b; --border: #e2e8f0; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: var(--bg); padding-bottom: 30px; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
 
-        .header { background: #fff; padding: 1rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+        .app-header { background: #fff; padding: 0.8rem 1.2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.1rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .logo-box { width: 34px; height: 34px; background: var(--primary); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
 
         .container { max-width: 600px; margin: 0 auto; padding: 1rem; }
         
-        .filter-box { background: #fff; padding: 1rem; border-radius: 16px; margin-bottom: 1.2rem; border: 1px solid #e2e8f0; }
-        .filter-box select { width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 600; margin-top: 8px; outline: none; }
+        .hero { background: linear-gradient(135deg, #0d2a5c, #1a4fba); border-radius: 20px; padding: 1.3rem; color: white; margin-bottom: 1rem; }
+        .hero h2 { font-size: 1.2rem; margin-bottom: 4px; }
+        .hero p { font-size: 0.8rem; opacity: 0.9; }
 
-        .books-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-        .book-card { background: #fff; border-radius: 16px; padding: 10px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
-        .book-cover { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; background: #e2e8f0; }
-        .book-title { font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; min-height: 38px; }
-        .btn-read { background: var(--primary); color: white; border: none; padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; width: 100%; }
+        .grid-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1rem; }
+        .grid-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.8rem 0.2rem; text-align: center; cursor: pointer; }
+        .grid-icon { width: 38px; height: 38px; border-radius: 10px; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+        .grid-item span { font-size: 0.72rem; font-weight: 700; }
 
-        /* Fullscreen PDF Viewer Modal */
-        .pdf-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; flex-direction: column; }
-        .pdf-modal.active { display: flex; }
-        .pdf-header { background: #fff; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
-        .pdf-frame { width: 100%; height: 100%; border: none; }
-        .btn-close { background: #ef4444; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1rem; margin-bottom: 0.8rem; }
+        .card-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+        
+        .btn { background: var(--primary); color: white; border: none; padding: 0.65rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; width: 100%; text-align: center; display: inline-block; text-decoration: none; }
+        .btn-green { background: #10b981; }
+
+        .select-box { width: 100%; padding: 0.75rem; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 600; font-size: 0.85rem; margin-bottom: 1rem; outline: none; }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: flex-end; }
+        .modal.active { display: flex; }
+        .modal-content { background: #fff; width: 100%; max-width: 600px; border-radius: 20px 20px 0 0; padding: 1.3rem; max-height: 80vh; overflow-y: auto; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 0.6rem 0; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 0.68rem; font-weight: 700; color: var(--sub); cursor: pointer; }
+        .nav-item.active { color: var(--primary); }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <div class="logo">🎓 StudyCraft Real Books</div>
+    <div class="app-header">
+        <div class="logo">
+            <div class="logo-box">🎓</div>
+            <div>StudyCraft AI</div>
+        </div>
+        <div style="font-size:0.8rem; font-weight:700; background:#eff6ff; color:var(--primary); padding:4px 10px; border-radius:20px;">Class 10th / MPSC</div>
     </div>
 
     <div class="container">
+
+        <div class="hero">
+            <h2>StudyCraft AI Learning Hub 🚀</h2>
+            <p>अधिकृत बालभारती पुस्तके, MPSC नोट्स आणि मॉक टेस्ट्स</p>
+        </div>
+
         <div class="filter-box">
-            <label><b>इयत्ता व माध्यम निवडा (Choose Medium & Class):</b></label>
-            <select id="mediumFilter" onchange="renderRealBooks()">
-                <option value="MH_MAR_10">इयत्ता १० वी - मराठी माध्यम (State Board)</option>
-                <option value="MH_SEMI_10">Class 10th - Semi-English Medium</option>
-                <option value="MPSC_GOVT">MPSC / UPSC - कॉम्पिटिटिव्ह पुस्तके</option>
+            <select id="goalSelect" class="select-box" onchange="changeGoal()">
+                <option value="MH_10_MAR">इयत्ता १० वी - मराठी माध्यम (State Board)</option>
+                <option value="MH_10_SEMI">Class 10th - Semi-English Medium</option>
+                <option value="MPSC_GOVT">MPSC / UPSC / कॉम्पिटिटिव्ह परीक्षा</option>
             </select>
         </div>
 
-        <h3 style="margin-bottom: 12px; font-size: 1rem;">📚 उपलब्ध अधिकृत पुस्तके (Real Textbooks):</h3>
-        <div class="books-grid" id="booksGrid"></div>
+        <div class="grid-menu">
+            <div class="grid-item" onclick="switchTab('books')"><div class="grid-icon" style="background:#eff6ff; color:#2563eb;">📘</div><span>E-Books</span></div>
+            <div class="grid-item" onclick="switchTab('tests')"><div class="grid-icon" style="background:#f0fdf4; color:#16a34a;">🔥</div><span>Hard Tests</span></div>
+            <div class="grid-item" onclick="switchTab('notes')"><div class="grid-icon" style="background:#faf5ff; color:#9333ea;">📑</div><span>IMP Notes</span></div>
+            <div class="grid-item" onclick="openAI()"><div class="grid-icon" style="background:#fdf2f8; color:#db2777;">🤖</div><span>Ask AI</span></div>
+        </div>
+
+        <div id="booksSection">
+            <h3 style="margin-bottom:10px; font-size:0.95rem;">📚 उपलब्ध विषय व पुस्तके (Official Textbooks)</h3>
+            <div id="booksList"></div>
+        </div>
+
+        <div id="testsSection" style="display:none;">
+            <h3 style="margin-bottom:10px; font-size:0.95rem;">🔥 Daily Hardest Level Mock Tests</h3>
+            <div id="testsList"></div>
+        </div>
+
     </div>
 
-    <!-- PDF Reader View -->
-    <div class="pdf-modal" id="pdfModal">
-        <div class="pdf-header">
-            <h4 id="pdfBookTitle">Book Reader</h4>
-            <button class="btn-close" onclick="closePdf()">✕ बंद करा (Close Reader)</button>
+    <!-- Book Detail Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 id="modalBookTitle">Book Chapters</h3>
+                <span style="font-weight:bold; cursor:pointer; font-size:1.2rem;" onclick="closeModal()">✕</span>
+            </div>
+            <hr><br>
+            <div id="modalChaptersList"></div>
+            <br>
+            <a id="modalPdfBtn" href="#" target="_blank" class="btn btn-green">📖 Read / Open Full PDF Book ➔</a>
         </div>
-        <iframe id="pdfFrame" class="pdf-frame" src=""></iframe>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('books')"><span>📚</span><span>Books</span></div>
+        <div class="nav-item" onclick="switchTab('tests')"><span>📝</span><span>Tests</span></div>
+        <div class="nav-item" onclick="openAI()"><span>🤖</span><span>AI Solver</span></div>
     </div>
 
     <script>
-        const realBooksData = {
-            "MH_MAR_10": [
-                { title: "गणित भाग १ (बीजगणित)", cover: "https://ebalbharati.in/Images/1003010000.jpg", pdf: "https://ebalbharati.in/PDF/1003010000.pdf" },
-                { title: "गणित भाग २ (भूमिती)", cover: "https://ebalbharati.in/Images/1003020000.jpg", pdf: "https://ebalbharati.in/PDF/1003020000.pdf" },
-                { title: "विज्ञान आणि तंत्रज्ञान १", cover: "https://ebalbharati.in/Images/1003030000.jpg", pdf: "https://ebalbharati.in/PDF/1003030000.pdf" },
-                { title: "मराठी (कुमारभारती)", cover: "https://ebalbharati.in/Images/1003000000.jpg", pdf: "https://ebalbharati.in/PDF/1003000000.pdf" }
+        const database = {
+            "MH_10_MAR": [
+                { name: "गणित भाग १ (बीजगणित)", pdf: "https://ebalbharati.in/PDF/1003010000.pdf", ch: ["१. दोन चलांतील रेषीय समीकरणे", "२. वर्गसमीकरणे", "३. अंकगणिती श्रेढी", "४. अर्थनियोजन", "५. संभाव्यता", "६. सांख्यिकी"] },
+                { name: "गणित भाग २ (भूमिती)", pdf: "https://ebalbharati.in/PDF/1003020000.pdf", ch: ["१. समरूपता", "२. पायथागोरसचे प्रमेय", "३. वर्तुळ", "४. भौमितिक रचना", "५. निर्देशक भूमिती", "६. त्रिकोणमिती"] },
+                { name: "विज्ञान आणि तंत्रज्ञान भाग १", pdf: "https://ebalbharati.in/PDF/1003030000.pdf", ch: ["१. गुरुत्वाकर्षण", "२. मूलद्रव्यांचे आवर्ती वर्गीकरण", "३. रासायनिक अभिक्रिया व समीकरणे", "४. विद्युत धारेचे परिणाम", "५. उष्णता"] },
+                { name: "मराठी (कुमारभारती)", pdf: "https://ebalbharati.in/PDF/1003000000.pdf", ch: ["भाग १: तू बुद्धी दे, संतांचे विचार", "भाग २: बोलतो मराठी, आजी कुटुंबाचं कव्हर", "भाग ३: उपास, दोन दिवस", "भाग ४: वस्तू, सर्वविश्व"] }
             ],
-            "MH_SEMI_10": [
-                { title: "Mathematics Part 1 (Algebra)", cover: "https://ebalbharati.in/Images/1003010000.jpg", pdf: "https://ebalbharati.in/PDF/1003010000.pdf" },
-                { title: "Science & Tech Part 1", cover: "https://ebalbharati.in/Images/1003030000.jpg", pdf: "https://ebalbharati.in/PDF/1003030000.pdf" },
-                { title: "English (Kumarbharati)", cover: "https://ebalbharati.in/Images/1003000000.jpg", pdf: "https://ebalbharati.in/PDF/1003000000.pdf" }
+            "MH_10_SEMI": [
+                { name: "Mathematics Part 1 (Algebra)", pdf: "https://ebalbharati.in/PDF/1003010000.pdf", ch: ["1. Linear Equations in Two Variables", "2. Quadratic Equations", "3. Arithmetic Progression", "4. Financial Planning", "5. Probability", "6. Statistics"] },
+                { name: "Mathematics Part 2 (Geometry)", pdf: "https://ebalbharati.in/PDF/1003020000.pdf", ch: ["1. Similarity", "2. Pythagoras Theorem", "3. Circle", "4. Geometric Constructions", "5. Coordinate Geometry", "6. Trigonometry"] },
+                { name: "Science & Technology Part 1", pdf: "https://ebalbharati.in/PDF/1003030000.pdf", ch: ["1. Gravitation", "2. Periodic Classification of Elements", "3. Chemical Reactions and Equations", "4. Effects of Electric Current", "5. Heat"] }
             ],
             "MPSC_GOVT": [
-                { title: "भारतीय राज्यघटना (MPSC Reference)", cover: "https://ebalbharati.in/Images/1003000000.jpg", pdf: "https://mpsc.gov.in/pdf/polity.pdf" }
+                { name: "भारतीय राज्यघटना (Polity)", pdf: "https://mpsc.gov.in/pdf/polity.pdf", ch: ["१. राज्यघटनेची निर्मिती व वैशिष्ट्ये", "२. मूलभूत हक्क व मार्गदर्शक तत्त्वे", "३. संसद व राष्ट्रपती अधिकार", "४. न्यायव्यवस्था"] },
+                { name: "महाराष्ट्राचा इतिहास व संस्कृती", pdf: "https://mpsc.gov.in/pdf/history.pdf", ch: ["१. १९ व्या शतकातील प्रबोधन", "२. स्वातंत्र्यलढ्यातील योगदान", "३. संयुक्त महाराष्ट्र चळवळ"] }
             ]
         };
 
-        function renderRealBooks() {
-            const key = document.getElementById('mediumFilter').value;
-            const books = realBooksData[key] || realBooksData["MH_MAR_10"];
-            const grid = document.getElementById('booksGrid');
+        function changeGoal() {
+            renderData();
+        }
 
-            grid.innerHTML = books.map(b => `
-                <div class="book-card">
-                    <img src="${b.cover}" class="book-cover" alt="Book Cover" onerror="this.src='https://via.placeholder.com/150x200?text=Book+Cover'">
-                    <div class="book-title">${b.title}</div>
-                    <button class="btn-read" onclick="openRealPdf('${b.title}', '${b.pdf}')">📖 ॲपमध्ये उघडा</button>
+        function renderData() {
+            const goal = document.getElementById('goalSelect').value;
+            const items = database[goal] || database["MH_10_MAR"];
+
+            document.getElementById('booksList').innerHTML = items.map(item => `
+                <div class="card">
+                    <div class="card-title">📖 ${item.name}</div>
+                    <p style="font-size:0.8rem; color:gray; margin-bottom:10px;">अधिकृत बालभारती पुस्तक व सविस्तर प्रकरणे.</p>
+                    <button class="btn" onclick="openBookDetails('${item.name}')">प्रकरणे व पुस्तक उघडा ➔</button>
+                </div>
+            `).join('');
+
+            document.getElementById('testsList').innerHTML = items.map(item => `
+                <div class="card">
+                    <div class="card-title">🔥 ${item.name} Mock Test</div>
+                    <p style="font-size:0.8rem; color:gray; margin-bottom:10px;">Daily Hard Level Practice Questions</p>
+                    <button class="btn" style="background:#dc2626;" onclick="alert('Starting Hard Mock Test for ${item.name}...')">Start Practice Test ⚡</button>
                 </div>
             `).join('');
         }
 
-        function openRealPdf(title, pdfUrl) {
-            document.getElementById('pdfBookTitle').innerText = title;
-            // Using Google Docs Viewer so PDF opens directly inside app
-            document.getElementById('pdfFrame').src = "https://docs.google.com/viewer?url=" + encodeURIComponent(pdfUrl) + "&embedded=true";
-            document.getElementById('pdfModal').classList.add('active');
+        function openBookDetails(bookName) {
+            const goal = document.getElementById('goalSelect').value;
+            const items = database[goal] || database["MH_10_MAR"];
+            const book = items.find(b => b.name === bookName);
+
+            if(book) {
+                document.getElementById('modalBookTitle').innerText = book.name;
+                document.getElementById('modalChaptersList').innerHTML = '<b>प्रकरणे (Chapters):</b><br><ul style="padding-left:20px; font-size:0.85rem; line-height:1.8; margin-top:6px;">' + 
+                    book.ch.map(c => `<li>${c}</li>`).join('') + '</ul>';
+                document.getElementById('modalPdfBtn').href = book.pdf;
+                document.getElementById('bookModal').classList.add('active');
+            }
         }
 
-        function closePdf() {
-            document.getElementById('pdfFrame').src = "";
-            document.getElementById('pdfModal').classList.remove('active');
+        function closeModal() {
+            document.getElementById('bookModal').classList.remove('active');
         }
 
-        window.onload = renderRealBooks;
+        function switchTab(tab) {
+            if(tab === 'books') {
+                document.getElementById('booksSection').style.display = 'block';
+                document.getElementById('testsSection').style.display = 'none';
+            } else if(tab === 'tests') {
+                document.getElementById('booksSection').style.display = 'none';
+                document.getElementById('testsSection').style.display = 'block';
+            }
+        }
+
+        function openAI() {
+            alert('StudyCraft AI Assistant: तुमचा प्रश्न टाईप करा किंवा फोटो अपलोड करा!');
+        }
+
+        window.onload = renderData;
     </script>
 </body>
 </html>
